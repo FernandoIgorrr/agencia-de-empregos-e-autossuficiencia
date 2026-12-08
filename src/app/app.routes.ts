@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth/auth-guard';
+import { authGuard, adminGuard } from './core/auth/auth-guard';
 
 export const routes: Routes = [
   {
@@ -8,11 +8,15 @@ export const routes: Routes = [
       import('./features/public/public.routes').then((m) => m.PUBLIC_ROUTES),
   },
   {
-    path: 'admin',
-    canActivate: [authGuard],
-    loadChildren: () =>
-      import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
-  },
+  path: 'admin',
+  canActivate: [adminGuard],
+  loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+},
+{
+  path: 'user',
+  canActivate: [authGuard],
+  loadChildren: () => import('./features/user/user.routes').then((m) => m.USER_ROUTES),
+},
   {
     path: '**',
     redirectTo: '',

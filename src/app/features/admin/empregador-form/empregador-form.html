@@ -1,0 +1,39 @@
+@if (isOpen) {
+  <div class="modal-backdrop" (click)="fecharModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>Cadastrar Nova Vaga</h2>
+        <button type="button" class="close-btn" (click)="fecharModal()">&times;</button>
+      </div>
+
+      <form [formGroup]="empregadorForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+
+          <!-- Título -->
+          <div class="form-group">
+            <label for="nome">Nome da empresa/empregador *</label>
+           <input id="nome"
+            type="text"
+            formControlName="nome"
+    
+            class="form-control"
+          />
+            @if (empregadorForm.get('nome')?.invalid && empregadorForm.get('nome')?.touched) {
+              <small class="error-text">O nome é obrigatório.</small>
+            }
+          </div>
+
+       
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="fecharModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="empregadorForm.invalid">Cadastrar Empregador</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+}

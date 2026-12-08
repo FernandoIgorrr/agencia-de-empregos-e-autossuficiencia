@@ -1,0 +1,49 @@
+<article class="empregador-card">
+  <div class="empregador-card__icone">
+    <i class="ti ti-building" aria-hidden="true"></i>
+  </div>
+
+  @if (!editando()) {
+    <h3 class="empregador-card__nome">{{ empregador().nome }}</h3>
+
+    <button
+      type="button"
+      class="empregador-card__btn"
+      (click)="iniciarEdicao()"
+      aria-label="Editar nome"
+      title="Editar nome"
+    >
+      <i class="ti ti-pencil" aria-hidden="true"></i>
+    </button>
+  } @else {
+    <input
+      #campo
+      class="empregador-card__input"
+      type="text"
+      [value]="empregador().nome"
+      (keydown.enter)="salvar(campo.value)"
+      (keydown.escape)="cancelar()"
+      aria-label="Nome do empregador"
+    />
+
+    <button
+      type="button"
+      class="empregador-card__btn empregador-card__btn--salvar"
+      (click)="salvar(campo.value)"
+      aria-label="Salvar"
+      title="Salvar"
+    >
+      <i class="ti ti-check" aria-hidden="true"></i>
+    </button>
+
+    <button
+      type="button"
+      class="empregador-card__btn"
+      (click)="cancelar()"
+      aria-label="Cancelar"
+      title="Cancelar"
+    >
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+  }
+</article>

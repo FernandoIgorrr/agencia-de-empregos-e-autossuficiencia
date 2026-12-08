@@ -1,0 +1,276 @@
+$cor-primaria-clara: #e3f1f7;
+
+// ---------- barra de filtro ----------
+.barra-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.filtro {
+  position: relative;
+  width: 70%;
+  margin-bottom: 8px;
+
+  > i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a949b;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 42px;
+    padding: 0 40px;
+    border: 1px solid #d5dade;
+    border-radius: var(--border-radius-padrao);
+    font-size: 0.95rem;
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+
+    &:focus {
+      border-color: #005175;
+      box-shadow: 0 0 0 3px rgba(0, 81, 117, 0.15);
+    }
+  }
+
+  &__limpar {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #5f6b73;
+    cursor: pointer;
+
+    &:hover {
+      background: #eef0f2;
+    }
+  }
+
+  &__contagem {
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    color: #8a949b;
+  }
+}
+
+// ---------- tabela ----------
+.tabela-wrapper {
+  margin-top: 12px;
+  overflow-x: auto; // rolagem horizontal em telas pequenas
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #333;
+
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    white-space: nowrap; // cada tupla fica em uma única linha
+  }
+
+  thead th {
+    background: #f7f9fa;
+    border-bottom: 1px solid #e4e7ea;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #5f6b73;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eef0f2;
+    transition: background 0.15s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: $cor-primaria-clara;
+    }
+  }
+
+  // primeira coluna (nome) em destaque, como o título do card
+  tbody td:first-child {
+    font-weight: 600;
+    color: #1d2327;
+  }
+
+  // botão de ordenar dentro do cabeçalho
+  // (seletor aninhado para não perder para os botões globais)
+  .tabela__ordenar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    i {
+      font-size: 0.9rem;
+      opacity: 0.45;
+      transition: opacity 0.2s;
+    }
+
+    &:hover {
+      color: var(--cor-primaria);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 2px;
+    }
+  }
+
+  // coluna ordenada fica destacada
+  th[aria-sort='ascending'] .tabela__ordenar,
+  th[aria-sort='descending'] .tabela__ordenar {
+    color: var(--cor-primaria);
+
+    i {
+      opacity: 1;
+    }
+  }
+
+  // linha de conta banida (mesmo tratamento do card de vaga inativa)
+  .tabela__linha--banida {
+    opacity: 0.6;
+  }
+
+  .tabela__col-acoes {
+    width: 1%; // coluna encolhe para o tamanho dos botões
+  }
+
+  .tabela__acoes {
+    display: flex;
+    gap: 8px;
+  }
+    .tabela__confirmacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tabela__confirmacao-texto {
+    font-size: 0.9rem;
+    color: #444;
+  }
+
+  // seletor aninhado para não perder para os botões globais
+  .tabela__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &--neutro {
+      background: #fff;
+      border-color: #d5dade;
+      color: #444;
+
+      &:hover {
+        background: #eef0f2;
+      }
+    }
+
+    &--perigo {
+      background: #c62828;
+      color: #fff;
+
+      &:hover {
+        background: #a61f1f;
+      }
+    }
+
+    &--success {
+      background: #2e7d32;
+      color: #fff;
+
+      &:hover {
+        background: #1b5e20;
+      }
+    }
+  }
+
+    // pílula de status da conta (mesmo padrão do .status do card de vaga)
+  .tabela__status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eceff1;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b767d;
+
+    &--ativa {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+  }
+
+  &__vazio {
+    padding: 40px 0;
+    text-align: center;
+    color: #8a949b;
+  }
+}
+
+// ---------- responsivo ----------
+@media (max-width: 768px) {
+  .barra-acoes {
+    flex-wrap: wrap;
+  }
+
+  .filtro {
+    width: 100%;
+  }
+}

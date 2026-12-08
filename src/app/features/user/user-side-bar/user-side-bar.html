@@ -1,0 +1,16 @@
+@if (auth.isUser()) {
+  <aside class="user-sidebar" [class.user-sidebar--expanded]="sidebarService.expanded()">
+    @for (item of items; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="user-sidebar__item--active"
+        class="user-sidebar__item"
+      >
+        <i class="ti {{ item.icon }}" aria-hidden="true"></i>
+        @if (sidebarService.expanded()) {
+          <span class="user-sidebar__label">{{ item.label }}</span>
+        }
+      </a>
+    }
+  </aside>
+}

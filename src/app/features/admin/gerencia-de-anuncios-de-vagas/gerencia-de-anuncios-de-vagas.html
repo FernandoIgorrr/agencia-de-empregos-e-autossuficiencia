@@ -1,0 +1,73 @@
+@if (auth.isAdmin()) {
+
+  <div class="barra-acoes">
+    <div class="filtro">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input
+        #busca
+        type="text"
+        placeholder="Filtrar por título, empresa, cidade, área, contrato..."
+        [value]="filtro()"
+        (input)="filtro.set(busca.value)"
+      />
+      @if (filtro()) {
+        <button type="button" class="filtro__limpar" (click)="filtro.set('')" aria-label="Limpar filtro">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+
+    <button class="btn btn-primary" (click)="isModalOpen = true">Nova Vaga</button>
+  </div>
+
+  <div class="abas" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      class="aba"
+      [class.aba--selecionada]="aba() === 'ativas'"
+      [attr.aria-selected]="aba() === 'ativas'"
+      (click)="aba.set('ativas')"
+    >
+      Ativas <span class="aba__contador">{{ vagasAtivas().length }}</span>
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      class="aba"
+      [class.aba--selecionada]="aba() === 'inativas'"
+      [attr.aria-selected]="aba() === 'inativas'"
+      (click)="aba.set('inativas')"
+    >
+      Inativas <span class="aba__contador">{{ vagasInativas().length }}</span>
+    </button>
+  </div>
+
+  <p class="filtro__contagem">
+    {{ anunciosFiltrados().length }} de {{ totalDaAba() }} anúncios
+  </p>
+
+  <app-anuncio-de-vagas-form
+  [isOpen]="isModalOpen"
+  [anuncio]="anuncioEmEdicao()"
+  (closeModal)="fecharModal()"
+  (formSubmit)="cadastrarAnuncioDeVagas($event)"
+  (formUpdate)="atualizarAnuncioDeVagas($event)">
+</app-anuncio-de-vagas-form>
+
+  <div class="vagas-grid">
+    @for (anuncio of anunciosFiltrados(); track anuncio.id) {
+      <app-anuncio-de-vagas-card
+  [anuncio]="anuncio"
+  (desativar)="desativarAnuncio($event)"
+  (ativar)="ativarAnuncio($event)"
+  (editar)="editarAnuncio($event)" />
+    } @empty {
+      <p class="vagas-vazio">
+        {{ aba() === 'ativas' ? 'Nenhuma vaga ativa encontrada.' : 'Nenhuma vaga inativa encontrada.' }}
+      </p>
+    }
+  </div>
+
+}

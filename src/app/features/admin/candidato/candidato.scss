@@ -1,0 +1,137 @@
+.conta {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  &__topo {
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      color: #1d2327;
+    }
+
+    p {
+      margin: 0;
+      color: #5f6b73;
+    }
+  }
+
+  &__mensagem {
+    padding: 40px 0;
+    text-align: center;
+    color: #8a949b;
+
+    &--erro {
+      color: #c62828;
+    }
+  }
+
+  &__voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5f6b73;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--cor-primaria);
+    }
+  }
+}
+
+.conta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1d2327;
+
+    i {
+      color: var(--cor-primaria);
+    }
+  }
+
+  &__rodape {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.form-row {
+  display: grid;
+  // minmax(0, 1fr): deixa as colunas encolherem em vez de um campo empurrar o vizinho
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.form-control {
+  box-sizing: border-box; // com width: 100%, o padding e a borda ficam dentro (era isso que vazava)
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d5dade;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(0, 81, 117, 0.15);
+  }
+
+  &:disabled {
+    background: #f1f3f5;
+    color: #6b767d;
+    cursor: not-allowed;
+  }
+}
+
+.error-text {
+  font-size: 0.8rem;
+  color: #c62828;
+}
+
+.dica {
+  font-size: 0.8rem;
+  color: #8a949b;
+}

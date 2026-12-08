@@ -1,0 +1,83 @@
+<section class="redefinir">
+  <div class="redefinir__card">
+
+    @switch (estado()) {
+
+      @case ('validando') {
+        <p class="redefinir__texto">Verificando o link...</p>
+      }
+
+      @case ('invalido') {
+        <h1 class="redefinir__titulo">Link inválido</h1>
+        <p class="redefinir__texto">
+          Este link não é válido, expirou ou já foi utilizado. Para receber um novo,
+          abra o login e clique em "Esqueci minha senha".
+        </p>
+        <div class="redefinir__acoes">
+          <button type="button" class="btn btn-primary" (click)="abrirLogin()">Ir para o login</button>
+          <a routerLink="/" class="redefinir__link">Voltar ao início</a>
+        </div>
+      }
+
+      @case ('concluido') {
+        <h1 class="redefinir__titulo">Senha alterada</h1>
+        <p class="redefinir__sucesso">
+          Pronto! Sua senha foi alterada. Agora você já pode entrar com a nova senha.
+        </p>
+        <div class="redefinir__acoes">
+          <button type="button" class="btn btn-primary" (click)="abrirLogin()">Entrar</button>
+        </div>
+      }
+
+      @case ('formulario') {
+        <h1 class="redefinir__titulo">Criar nova senha</h1>
+        <p class="redefinir__texto">Escolha uma nova senha para a sua conta.</p>
+
+        <form [formGroup]="form" (ngSubmit)="redefinir()" novalidate>
+          <div class="form-group">
+            <label for="novaSenha">Nova senha *</label>
+            <input
+              id="novaSenha"
+              [type]="mostrarSenhas() ? 'text' : 'password'"
+              formControlName="novaSenha"
+              autocomplete="new-password"
+              placeholder="Mínimo de 8 caracteres"
+              class="form-control"
+            />
+            @if (f['novaSenha'].invalid && f['novaSenha'].touched) {
+              <small class="error-text">
+                {{ f['novaSenha'].hasError('required') ? 'Informe a nova senha.' : 'A senha deve ter no mínimo 8 caracteres.' }}
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmarSenha">Confirmar nova senha *</label>
+            <input
+              id="confirmarSenha"
+              [type]="mostrarSenhas() ? 'text' : 'password'"
+              formControlName="confirmarSenha"
+              autocomplete="new-password"
+              class="form-control"
+            />
+            @if (f['confirmarSenha'].invalid && f['confirmarSenha'].touched) {
+              <small class="error-text">Confirme a nova senha.</small>
+            } @else if (form.hasError('senhasDiferentes') && f['confirmarSenha'].touched) {
+              <small class="error-text">As senhas não conferem.</small>
+            }
+          </div>
+
+          <label class="mostrar-senhas">
+            <input type="checkbox" [checked]="mostrarSenhas()" (change)="mostrarSenhas.set(!mostrarSenhas())" />
+            Mostrar senhas
+          </label>
+
+          <button type="submit" class="btn btn-primary" [disabled]="enviando()">
+            {{ enviando() ? 'Salvando...' : 'Salvar nova senha' }}
+          </button>
+        </form>
+      }
+
+    }
+  </div>
+</section>

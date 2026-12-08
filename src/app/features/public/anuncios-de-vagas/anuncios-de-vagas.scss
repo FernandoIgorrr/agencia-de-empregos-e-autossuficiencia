@@ -1,0 +1,131 @@
+.vagas-publicas {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  &__topo {
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      color: #1d2327;
+    }
+
+    p {
+      margin: 0;
+      color: #5f6b73;
+    }
+  }
+
+  &__mensagem {
+    grid-column: 1 / -1;
+    padding: 40px 0;
+    text-align: center;
+    color: #8a949b;
+  }
+
+  // texto "Cancelar candidatura?" que aparece antes dos botões de confirmação
+  &__confirmar {
+    align-self: center;
+    font-size: 0.85rem;
+    color: #444;
+  }
+
+  // ---------- Botões vermelhos do cancelamento ----------
+  // Ficam aqui dentro (.vagas-publicas .btn-perigo) para ganhar dos estilos
+  // globais do .btn. Os botões são desenhados pelo HTML desta página, então
+  // o scss desta página consegue estilizá-los mesmo estando dentro do card.
+
+  // "Sim, cancelar": vermelho cheio
+  .btn-perigo {
+    background: #c62828;
+    border: 1px solid #c62828;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #a61f1f;
+      border-color: #a61f1f;
+    }
+  }
+
+  // "Cancelar candidatura": só o contorno vermelho
+  .btn-perigo-contorno {
+    background: #fff;
+    border: 1px solid #c62828;
+    color: #c62828;
+
+    &:hover:not(:disabled) {
+      background: #fdecea;
+    }
+  }
+
+  .btn-perigo:disabled,
+  .btn-perigo-contorno:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.vagas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: start; // só o card aberto cresce
+}
+
+.filtro {
+  position: relative;
+  width: 93%;
+  margin-bottom: 15px;
+
+  >i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a949b;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 42px;
+    padding: 0 40px;
+    border: 1px solid #d5dade;
+    border-radius: var(--border-radius-padrao);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: #005175;
+      box-shadow: 0 0 0 3px rgba(0, 81, 117, 0.15);
+    }
+  }
+
+  &__limpar {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #5f6b73;
+    cursor: pointer;
+
+    &:hover {
+      background: #eef0f2;
+    }
+  }
+
+  &__contagem {
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    color: #8a949b;
+  }
+}

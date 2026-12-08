@@ -1,0 +1,137 @@
+@if (auth.isAdmin()) {
+  <div class="barra-acoes">
+    <div class="filtro">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <label for="busca-candidatos" class="visually-hidden">Filtrar candidatos</label>
+      <input
+        #busca
+        id="busca-candidatos"
+        type="text"
+        placeholder="Filtrar por nome, e-mail, CPF, telefone, cidade, área..."
+        [value]="filtro()"
+        (input)="filtro.set(busca.value)"
+      />
+      @if (filtro()) {
+        <button
+          type="button"
+          class="filtro__limpar"
+          (click)="filtro.set('')"
+          aria-label="Limpar filtro"
+        >
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="filtro__contagem">
+    {{ candidatosFiltrados().length }} de {{ totalDeCandidatos() }} candidatos
+  </p>
+
+  <div class="tabela-wrapper">
+    <table class="tabela">
+      <thead>
+        <tr>
+          @for (coluna of colunas; track coluna.chave) {
+            <th [attr.aria-sort]="ariaSort(coluna.chave)">
+              <button
+                type="button"
+                class="tabela__ordenar"
+                (click)="alternarOrdenacao(coluna.chave)"
+              >
+                {{ coluna.rotulo }}
+                <i
+                  class="ti"
+                  aria-hidden="true"
+                  [class.ti-arrows-sort]="ordenarPor() !== coluna.chave"
+                  [class.ti-arrow-up]="ordenarPor() === coluna.chave && direcao() === 'asc'"
+                  [class.ti-arrow-down]="ordenarPor() === coluna.chave && direcao() === 'desc'"
+                ></i>
+              </button>
+            </th>
+          }
+          <th class="tabela__col-acoes">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (candidato of candidatosFiltrados(); track candidato.id) {
+          <tr [class.tabela__linha--banida]="!candidato.ativo">
+            @for (coluna of colunas; track coluna.chave) {
+              @if (coluna.chave === 'ativo') {
+                <td>
+                  <span class="tabela__status" [class.tabela__status--ativa]="candidato.ativo">
+                    {{ candidato.ativo ? 'Ativa' : 'Desativada' }}
+                  </span>
+                </td>
+              } @else {
+                <td>{{ candidato[coluna.chave] }}</td>
+              }
+            }
+            <td class="tabela__col-acoes">
+              @if (confirmandoId() === candidato.usuarioId) {
+                <div class="tabela__confirmacao">
+                  <span class="tabela__confirmacao-texto">
+                    {{ candidato.ativo ? 'Desativar esta conta?' : 'Ativar esta conta?' }}
+                  </span>
+                  <button
+                    type="button"
+                    class="tabela__btn"
+                    [class.tabela__btn--perigo]="candidato.ativo"
+                    [class.tabela__btn--success]="!candidato.ativo"
+                    (click)="confirmarBanimento(candidato)"
+                  >
+                    Sim, {{ candidato.ativo ? 'desativar' : 'ativar' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="tabela__btn tabela__btn--neutro"
+                    (click)="cancelarConfirmacao()"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              } @else {
+                <div class="tabela__acoes">
+                  <button
+                    type="button"
+                    class="tabela__btn tabela__btn--neutro"
+                    (click)="editarCandidato(candidato)"
+                  >
+                    <i class="ti ti-pencil" aria-hidden="true"></i>
+                    Editar
+                  </button>
+
+                  @if (!candidato.ativo) {
+                    <button
+                      type="button"
+                      class="tabela__btn tabela__btn--success"
+                      (click)="pedirConfirmacao(candidato)"
+                    >
+                      <i class="ti ti-circle-check" aria-hidden="true"></i>
+                      Ativar Conta
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="tabela__btn tabela__btn--perigo"
+                      (click)="pedirConfirmacao(candidato)"
+                    >
+                      <i class="ti ti-ban" aria-hidden="true"></i>
+                      Desativar Conta
+                    </button>
+                  }
+                </div>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="tabela__vazio" [attr.colspan]="colunas.length + 1">
+              Nenhum candidato encontrado.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

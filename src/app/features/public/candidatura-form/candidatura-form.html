@@ -1,0 +1,62 @@
+@if (isOpen()) {
+  <div class="candidatura-backdrop" (click)="fechar()">
+    <div
+      class="candidatura-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="candidatura-titulo"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="candidatura-modal__topo">
+        <h2 id="candidatura-titulo">Candidatar-se à vaga</h2>
+        @if (vaga(); as v) {
+          <p class="candidatura-modal__vaga">{{ v.titulo }} · {{ v.empregador }}</p>
+        }
+      </header>
+
+      <div class="candidatura-modal__corpo">
+        <label
+          class="candidatura-upload"
+          [class.candidatura-upload--preenchido]="arquivo() !== null"
+          for="curriculo"
+        >
+          <i
+            class="ti"
+            [class.ti-upload]="!arquivo()"
+            [class.ti-file-type-pdf]="arquivo()"
+            aria-hidden="true"
+          ></i>
+          <span>{{ arquivo()?.name ?? 'Clique para escolher seu currículo (PDF)' }}</span>
+        </label>
+
+        <input
+          id="curriculo"
+          type="file"
+          accept="application/pdf,.pdf"
+          hidden
+          (change)="aoSelecionarArquivo($event)"
+        />
+
+        <small class="candidatura-modal__dica">PDF de até {{ tamanhoMaximoMb }} MB.</small>
+
+        @if (erro()) {
+          <small class="candidatura-modal__erro">{{ erro() }}</small>
+        }
+      </div>
+
+      <footer class="candidatura-modal__rodape">
+        <button type="button" class="btn btn-secondary" (click)="fechar()" [disabled]="enviando()">
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="enviarCandidatura()"
+          [disabled]="enviando() || !arquivo()"
+        >
+          {{ enviando() ? 'Enviando...' : 'Enviar candidatura' }}
+        </button>
+      </footer>
+    </div>
+  </div>
+}

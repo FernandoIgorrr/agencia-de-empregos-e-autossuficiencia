@@ -1,0 +1,176 @@
+<article
+  class="vaga-card"
+  [class.vaga-card--inativa]="!anuncio().ativo"
+  [class.vaga-card--expandido]="expandido()"
+  [class.vaga-card--candidatado]="candidatado()"
+  tabindex="0"
+  [attr.aria-expanded]="expandido()"
+  (click)="alternar()"
+  (keydown.enter)="$event.target === $event.currentTarget && alternar()"
+>
+  <header class="vaga-card__header">
+    <div class="vaga-card__titulos">
+      <h3 class="vaga-card__titulo">{{ anuncio().titulo }}</h3>
+      <p class="vaga-card__empregador">
+        <i class="ti ti-building" aria-hidden="true"></i>
+        {{ anuncio().empregador }}
+      </p>
+    </div>
+
+    <div class="vaga-card__lado">
+      @if (modoAdmin()) {
+        <span class="status" [class.status--ativa]="anuncio().ativo">
+          {{ anuncio().ativo ? 'Ativa' : 'Inativa' }}
+        </span>
+      }
+      @if (candidatado()) {
+        <span class="status status--candidatado">
+          <i class="ti ti-circle-check" aria-hidden="true"></i> Candidatado
+        </span>
+      }
+      <i
+        class="ti vaga-card__seta"
+        [class.ti-chevron-down]="!expandido()"
+        [class.ti-chevron-up]="expandido()"
+        aria-hidden="true"
+      ></i>
+    </div>
+  </header>
+
+  <div class="vaga-card__tags">
+    <span class="tag tag--area">{{ anuncio().area }}</span>
+    <span class="tag">{{ anuncio().tipoDeContrato }}</span>
+    @if (anuncio().remoto) {
+      <span class="tag tag--remoto"> <i class="ti ti-home" aria-hidden="true"></i> Remoto </span>
+    }
+  </div>
+
+  <p class="vaga-card__descricao" [class.vaga-card__descricao--completa]="expandido()">
+    {{ anuncio().descricao }}
+  </p>
+
+  <ul class="vaga-card__infos">
+    <li>
+      <i class="ti ti-map-pin" aria-hidden="true"></i>
+      <span>{{ anuncio().cidade }}</span>
+    </li>
+    <li>
+      <i class="ti ti-cash" aria-hidden="true"></i>
+      <span>{{ salarioFormatado() }}</span>
+    </li>
+    <li>
+      <i class="ti ti-users" aria-hidden="true"></i>
+      <span>{{ textoQuantidade() }}</span>
+    </li>
+  </ul>
+
+  <!-- Seção de Ações do Admin -->
+  @if (expandido() && modoAdmin()) {
+    <section class="vaga-card__detalhes" (click)="$event.stopPropagation()">
+
+      <!-- CASO 1: Confirmando DESATIVAÇÃO -->
+      @if (confirmando_desativacao()) {
+        <p class="vaga-card__confirmacao">
+          Desativar esta vaga? Ela deixará de aparecer para os candidatos.
+        </p>
+        <div class="vaga-card__confirmacao-botoes">
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--perigo"
+            (click)="confirmarDesativacao()"
+          >
+            Sim, desativar
+          </button>
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--neutro"
+            (click)="confirmando_desativacao.set(false)"
+          >
+            Cancelar
+          </button>
+        </div>
+
+
+      <!-- CASO 2: Confirmando ATIVAÇÃO -->
+      } @else if (confirmando_ativacao()) {
+        <p class="vaga-card__confirmacao">
+          Ativar esta vaga? Ela começará a aparecer para os candidatos.
+        </p>
+        <div class="vaga-card__confirmacao-botoes">
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--success"
+            (click)="confirmarAtivacao()"
+          >
+            Sim, ativar
+          </button>
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--neutro"
+            (click)="confirmando_ativacao.set(false)"
+          >
+            Cancelar
+          </button>
+        </div>
+
+      <!-- CASO 3: Exibição Normal (Botões Editar + Ativar/Desativar) -->
+      } @else {
+        <div class="vaga-card__botoes">
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--neutro"
+            (click)="pedirEdicao()"
+          >
+            <i class="ti ti-pencil" aria-hidden="true"></i> Editar
+          </button>
+
+          @if (anuncio().ativo) {
+            <button
+              type="button"
+              class="vaga-card__btn vaga-card__btn--perigo"
+              (click)="confirmando_desativacao.set(true)"
+            >
+              <i class="ti ti-eye-off" aria-hidden="true"></i> Desativar vaga
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="vaga-card__btn vaga-card__btn--success"
+              (click)="confirmando_ativacao.set(true)"
+            >
+              <i class="ti ti-eye" aria-hidden="true"></i> Ativar vaga
+            </button>
+          }
+
+
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--neutro"
+            [routerLink]="['/admin/vaga', anuncio().id]"
+          >
+            Detalhes do anúncio >>>
+          </button>
+
+        </div>
+
+        @if (!anuncio().ativo) {
+          <p class="vaga-card__aviso">
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+            Esta vaga está desativada e não aparece para os candidatos.
+          </p>
+        }
+      }
+    </section>
+  }
+
+  <footer class="vaga-card__footer">
+    <span class="vaga-card__data">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      Publicada em {{ anuncio().publicadoEm | date: 'dd/MM/yyyy' }}
+    </span>
+
+    <div class="vaga-card__acoes" (click)="$event.stopPropagation()">
+      <ng-content></ng-content>
+    </div>
+  </footer>
+</article>

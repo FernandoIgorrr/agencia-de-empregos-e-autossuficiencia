@@ -1,0 +1,16 @@
+@if (auth.isAdmin()) {
+  <aside class="admin-sidebar" [class.admin-sidebar--expanded]="sidebarService.expanded()">
+    @for (item of items; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="admin-sidebar__item--active"
+        class="admin-sidebar__item"
+      >
+        <i class="ti {{ item.icon }}" aria-hidden="true"></i>
+        @if (sidebarService.expanded()) {
+          <span class="admin-sidebar__label">{{ item.label }}</span>
+        }
+      </a>
+    }
+  </aside>
+}

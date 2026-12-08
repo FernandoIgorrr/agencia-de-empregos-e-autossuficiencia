@@ -1,0 +1,266 @@
+$cor-primaria-clara: #e3f1f7;
+
+.vaga-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+
+  &--candidatado {
+    border-left-color: #2e7d32;
+  }
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+  }
+
+  &--inativa {
+    border-left-color: #b0b7bd;
+    opacity: 0.75;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__titulo {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1d2327;
+  }
+
+  &__empregador {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #5f6b73;
+  }
+
+  // status + setinha de expandir
+  &__lado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  &__seta {
+    font-size: 1.2rem;
+    color: #8a949b;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__descricao {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #444;
+
+    // mostra no máximo 3 linhas, com "..." no final
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // quando o card está aberto, mostra a descrição inteira
+  &__descricao--completa {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+
+  &__infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid #eef0f2;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    i {
+      font-size: 1.1rem;
+      color: var(--cor-primaria);
+    }
+  }
+
+  // área que aparece ao expandir (botão de desativar)
+  &__detalhes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f7f9fa;
+    cursor: default;
+  }
+
+  &__confirmacao,
+  &__aviso {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #444;
+  }
+
+  &__aviso {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b767d;
+  }
+
+  &__confirmacao-botoes {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__data {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #8a949b;
+  }
+
+  &__acoes {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  // seletor mais específico (.vaga-card .vaga-card__btn) para não perder
+  // para os botões globais do projeto
+  .vaga-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &--perigo {
+      background: #c62828;
+      color: #fff;
+      &:hover {
+        background: #a61f1f;
+      }
+    }
+
+    &--success {
+      background: #2e7d32;
+      color: #fff;
+      &:hover {
+        background: #1b5e20;
+      }
+    }
+
+    &--neutro {
+      background: #fff;
+      border-color: #d5dade;
+      color: #444;
+      &:hover {
+        background: #eef0f2;
+      }
+    }
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f3f5;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #444;
+
+  &--area {
+    background: $cor-primaria-clara;
+    color: var(--cor-primaria);
+  }
+
+  &--remoto {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eceff1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b767d;
+
+  &--candidatado {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &--ativa {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+}

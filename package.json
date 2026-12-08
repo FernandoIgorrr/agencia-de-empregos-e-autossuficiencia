@@ -1,5 +1,5 @@
 {
-  "name": "agencia-de-emprego-e-autossuficiencia",
+  "name": "agencia-de-empregos-e-autossuficiencia",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:agencia-de-emprego-e-autossuficiencia": "node dist/agencia-de-emprego-e-autossuficiencia/server/server.mjs"
+    "serve:ssr:agencia-de-empregos-e-autossuficiencia": "node dist/agencia-de-empregos-e-autossuficiencia/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@12.0.2",
@@ -34,5 +34,11 @@
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^4.0.8"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.6": true,
+    "msgpackr-extract@3.0.4": true
   }
 }

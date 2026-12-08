@@ -1,0 +1,49 @@
+.user-sidebar {
+  position: fixed;
+  top: 64px; // altura da navbar — ajuste se a sua tiver outra altura
+  left: 0;
+  bottom: 0;
+  background: #fff;
+  border-right: 1px solid #e2e2e2;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  gap: 4px;
+  z-index: 90;
+  overflow-x: hidden;
+
+  width: 64px;
+  transition: width 0.2s ease;
+
+  &--expanded {
+    width: 220px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    white-space: nowrap;
+
+    i {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background: #f2f2f2;
+    }
+
+    &--active {
+      background: #e6f1fb;
+      color: #0c447c;
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+  }
+}

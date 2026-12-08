@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "agencia-de-emprego-e-autossuficiencia": {
+    "agencia-de-empregos-e-autossuficiencia": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -70,10 +70,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "agencia-de-emprego-e-autossuficiencia:build:production"
+              "buildTarget": "agencia-de-empregos-e-autossuficiencia:build:production"
             },
             "development": {
-              "buildTarget": "agencia-de-emprego-e-autossuficiencia:build:development"
+              "buildTarget": "agencia-de-empregos-e-autossuficiencia:build:development"
             }
           },
           "defaultConfiguration": "development"

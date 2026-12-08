@@ -1,0 +1,140 @@
+.vagas-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: start;
+
+}
+
+.barra-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.filtro {
+  position: relative;
+  width: 70%;
+  margin-bottom: 8px;
+
+  >i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a949b;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 42px;
+    padding: 0 40px;
+    border: 1px solid #d5dade;
+    border-radius: var(--border-radius-padrao);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: #005175;
+      box-shadow: 0 0 0 3px rgba(0, 81, 117, 0.15);
+    }
+  }
+
+  &__limpar {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #5f6b73;
+    cursor: pointer;
+
+    &:hover {
+      background: #eef0f2;
+    }
+  }
+
+  &__contagem {
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    color: #8a949b;
+  }
+}
+
+.vagas-vazio {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  text-align: center;
+  color: #8a949b;
+}
+
+@media (max-width: 768px) {
+  .barra-acoes {
+    flex-wrap: wrap;
+  }
+
+  .filtro {
+    width: 100%;
+  }
+}
+
+
+
+
+.abas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e4e7ea;
+
+  // seletor aninhado para não perder para os botões globais
+  .aba {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #6b767d;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+
+    &:hover {
+      color: var(--cor-primaria);
+    }
+
+    &--selecionada {
+      color: var(--cor-primaria);
+      border-bottom-color: var(--cor-primaria);
+    }
+  }
+
+  .aba__contador {
+    min-width: 22px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef0f2;
+    font-size: 0.75rem;
+    text-align: center;
+    color: #5f6b73;
+  }
+
+  .aba--selecionada .aba__contador {
+    background: #e3f1f7;
+    color: var(--cor-primaria);
+  }
+}

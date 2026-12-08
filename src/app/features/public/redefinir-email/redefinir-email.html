@@ -1,0 +1,74 @@
+<section class="redefinir">
+  <div class="redefinir__card">
+
+    @switch (estado()) {
+
+      @case ('validando') {
+        <p class="redefinir__texto">Verificando o link...</p>
+      }
+
+      @case ('invalido') {
+        <h1 class="redefinir__titulo">Link inválido</h1>
+        <p class="redefinir__texto">
+          Este link não é válido, expirou ou já foi utilizado. Para receber um novo,
+          faça login e clique em "Alterar email".
+        </p>
+        <div class="redefinir__acoes">
+          <button type="button" class="btn btn-primary" (click)="abrirLogin()">Ir para o login</button>
+          <a routerLink="/" class="redefinir__link">Voltar ao início</a>
+        </div>
+      }
+
+      @case ('concluido') {
+        <h1 class="redefinir__titulo">email alterada</h1>
+        <p class="redefinir__sucesso">
+          Pronto! Seu email foi alterada. Agora você já pode entrar com o novo email.
+        </p>
+        <div class="redefinir__acoes">
+          <button type="button" class="btn btn-primary" (click)="abrirLogin()">Entrar</button>
+        </div>
+      }
+
+      @case ('formulario') {
+        <h1 class="redefinir__titulo">Cadatrar novo email</h1>
+        <p class="redefinir__texto">Escolha um novo email para sua conta.</p>
+
+        <form [formGroup]="form" (ngSubmit)="redefinir()" novalidate>
+          <div class="form-group">
+            <label for="novoEmail">Nova Email *</label>
+            <input
+              id="novoEmail"
+              type="text"
+              formControlName="novoEmail"
+              class="form-control"
+            />
+            @if (f['novoEmail'].invalid && f['novoEmail'].touched) {
+              <small class="error-text">
+                {{ f['novoEmail'].hasError('required') ? 'Informe o novo email.' : 'Email inválido!' }}
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmarEmail">Confirmar novo email *</label>
+            <input
+              id="confirmarEmail"
+              type="text"
+              formControlName="confirmarEmail"
+              class="form-control"
+            />
+            @if (f['confirmarEmail'].invalid && f['confirmarEmail'].touched) {
+              <small class="error-text">Confirme o novo email.</small>
+            } @else if (form.hasError('emailsDiferentes') && f['confirmarEmail'].touched) {
+              <small class="error-text">Os emails não conferem.</small>
+            }
+          </div>
+          <button type="submit" class="btn btn-primary" [disabled]="enviando()">
+            {{ enviando() ? 'Salvando...' : 'Salvar novo email' }}
+          </button>
+        </form>
+      }
+
+    }
+  </div>
+</section>

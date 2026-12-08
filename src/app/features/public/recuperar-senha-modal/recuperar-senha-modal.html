@@ -1,0 +1,32 @@
+@if (recuperarSenhaModalService.isOpen()) {
+   <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-box">
+      <button type="button" class="modal-box__close" (click)="close()" aria-label="Fechar">
+        &times;
+      </button>
+
+      <p class="modal-box__title">Recuperar Senha</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" placeholder="nome@exemplo.com" />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+            <span class="field__error">Informe um e-mail válido.</span>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <p class="modal-box__error">{{ errorMessage() }}</p>
+        }
+        @if (successMessage()) {
+          <p class="modal-box__success">{{ successMessage() }}</p>
+        }
+
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Enviando...' : 'Enviar' }}
+        </button>
+      </form>
+    </div>
+  </div>
+}

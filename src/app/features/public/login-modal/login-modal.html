@@ -1,0 +1,43 @@
+@if (authModal.isOpen()) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-box">
+      <button type="button" class="modal-box__close" (click)="close()" aria-label="Fechar">
+        &times;
+      </button>
+
+      <p class="modal-box__title">Entrar</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" formControlName="email" placeholder="nome@exemplo.com" />
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <span class="field__error">Informe um e-mail válido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <div class="field__header">
+          <label for="login-senha">Senha</label>
+
+            </div>
+          <input id="login-senha" type="password" formControlName="senha" placeholder="Sua senha" />
+          @if (form.controls.senha.invalid && form.controls.senha.touched) {
+            <span class="field__error">Informe sua senha.</span>
+          }
+          <button type="button" class="field__forgot-btn" (click)="abrirRecuperarSenha()">
+              Esqueci minha senha
+            </button>
+        </div>
+
+        @if (errorMessage()) {
+          <p class="modal-box__error">{{ errorMessage() }}</p>
+        }
+
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
+  </div>
+}

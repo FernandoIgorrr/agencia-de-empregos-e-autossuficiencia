@@ -1,0 +1,55 @@
+<section class="vagas-publicas">
+    <header class="vagas-publicas__topo">
+        <h1>Vagas abertas</h1>
+        <p>Escolha uma vaga e envie seu currículo.</p>
+    </header>
+    <div class="filtro">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input #busca type="text" placeholder="Filtrar por título, empresa, cidade, área, contrato..."
+            [value]="filtro()" (input)="filtro.set(busca.value)" />
+        @if (filtro()) {
+        <button type="button" class="filtro__limpar" (click)="filtro.set('')" aria-label="Limpar filtro">
+            <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+        }
+    </div>
+    @if (carregando()) {
+    <p class="vagas-publicas__mensagem">Carregando vagas...</p>
+    } @else {
+    <div class="vagas-grid">
+        @for (anuncio of anunciosFiltrados(); track anuncio.id) {
+        <app-anuncio-de-vagas-card [anuncio]="anuncio" [modoAdmin]="false" [candidatado]="jaCandidatou(anuncio)">
+            @if (jaCandidatou(anuncio)) {
+                @if (confirmandoCancelamento() === anuncio.id) {
+                <span class="vagas-publicas__confirmar">Cancelar candidatura?</span>
+                <button type="button" class="btn btn-perigo" [disabled]="cancelando()"
+                    (click)="confirmarCancelamento(anuncio)">
+                    {{ cancelando() ? 'Cancelando...' : 'Sim, cancelar' }}
+                </button>
+                <button type="button" class="btn" [disabled]="cancelando()"
+                    (click)="confirmandoCancelamento.set(null)">
+                    Não
+                </button>
+                } @else {
+                <button type="button" class="btn btn-perigo-contorno" (click)="pedirCancelamento(anuncio)">
+                    <i class="ti ti-circle-x" aria-hidden="true"></i> Cancelar candidatura
+                </button>
+                }
+            } @else {
+            <!-- o aviso para administrador é tratado dentro de candidatar() -->
+            <button type="button" class="btn btn-primary" (click)="candidatar(anuncio)">
+                Candidatar-se
+            </button>
+            }
+        </app-anuncio-de-vagas-card>
+        } @empty {
+        <p class="vagas-publicas__mensagem">
+            {{ filtro() ? 'Nenhuma vaga encontrada para esse filtro.' : 'Nenhuma vaga aberta no momento.' }}
+        </p>
+        }
+    </div>
+    }
+</section>
+
+<app-candidatura-form [isOpen]="vagaSelecionada() !== null" [vaga]="vagaSelecionada()" [enviando]="enviando()"
+    (closeModal)="vagaSelecionada.set(null)" (enviar)="enviarCandidatura($event)" />

@@ -1,0 +1,167 @@
+<section class="detalhes">
+  <a routerLink="/admin/vagas" class="detalhes__voltar">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Voltar para as vagas
+  </a>
+
+  @if (carregando()) {
+    <p class="detalhes__mensagem">Carregando...</p>
+  } @else if (erro()) {
+    <div class="detalhes__mensagem detalhes__mensagem--erro">
+      <p>Não foi possível carregar os dados desta vaga.</p>
+      <button type="button" class="btn" (click)="recarregar()">Tentar novamente</button>
+    </div>
+  } @else {
+    @if (vaga(); as v) {
+
+      <!-- ================= Dados da vaga ================= -->
+      <article class="vaga">
+        <header class="vaga__topo">
+          <div>
+            <h1 class="vaga__titulo">{{ v.titulo }}</h1>
+            <p class="vaga__empregador">
+              <i class="ti ti-building" aria-hidden="true"></i> {{ v.empregador }}
+            </p>
+          </div>
+          <span class="selo" [class.selo--ativa]="v.ativo">{{ v.ativo ? 'Ativa' : 'Inativa' }}</span>
+        </header>
+
+        <div class="vaga__tags">
+          <span class="tag tag--area">{{ v.area }}</span>
+          <span class="tag">{{ v.tipoDeContrato }}</span>
+          @if (v.remoto) {
+            <span class="tag tag--remoto"><i class="ti ti-home" aria-hidden="true"></i> Remoto</span>
+          }
+        </div>
+
+        <ul class="vaga__infos">
+          <li><i class="ti ti-map-pin" aria-hidden="true"></i> {{ v.cidade }}</li>
+          <li><i class="ti ti-cash" aria-hidden="true"></i> {{ salarioFormatado() }}</li>
+          <li><i class="ti ti-users" aria-hidden="true"></i> {{ textoQuantidade() }}</li>
+          <li><i class="ti ti-clock" aria-hidden="true"></i> Publicada em {{ v.publicadoEm | date: 'dd/MM/yyyy' }}</li>
+        </ul>
+
+        <h2 class="vaga__subtitulo">Descrição</h2>
+        <p class="vaga__descricao">{{ v.descricao }}</p>
+      </article>
+
+      <!-- ================= Candidaturas ================= -->
+      <section class="candidaturas">
+        <header class="candidaturas__topo">
+          <div>
+            <h2 class="candidaturas__titulo">
+              Candidaturas <span class="contador">{{ candidaturas().length }}</span>
+            </h2>
+            <p class="candidaturas__sub">Quem se candidatou a esta vaga e o currículo de cada um.</p>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="baixarTodos()"
+            [disabled]="!podeBaixarTodos() || baixandoZip()"
+          >
+            <i class="ti ti-file-zip" aria-hidden="true"></i>
+            {{ baixandoZip() ? 'Gerando ZIP...' : 'Baixar todos (ZIP)' }}
+          </button>
+        </header>
+
+        @if (candidaturas().length > 0) {
+          <div class="ferramentas">
+            <div class="filtro">
+              <i class="ti ti-search" aria-hidden="true"></i>
+              <input
+                #busca
+                type="text"
+                placeholder="Buscar por nome, e-mail, CPF, telefone, cidade ou área..."
+                [value]="filtro()"
+                (input)="filtro.set(busca.value)"
+              />
+              @if (filtro()) {
+                <button type="button" class="filtro__limpar" (click)="filtro.set('')" aria-label="Limpar busca">
+                  <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
+              }
+            </div>
+
+            <select class="ordem" [value]="ordem()" (change)="aoMudarOrdem($event)" aria-label="Ordenar candidaturas">
+              <option value="recentes">Mais recentes</option>
+              <option value="antigas">Mais antigas</option>
+              <option value="nome">Nome (A–Z)</option>
+            </select>
+          </div>
+
+          <p class="candidaturas__contagem">
+            Mostrando {{ candidaturasExibidas().length }} de {{ candidaturas().length }}
+          </p>
+        }
+
+        <div class="candidatos">
+          @for (c of candidaturasExibidas(); track c.id) {
+            <article class="candidato">
+              <header class="candidato__topo">
+                <div class="candidato__avatar" aria-hidden="true">{{ iniciais(c.candidato.nome) }}</div>
+                <div class="candidato__quem">
+                  <h3 class="candidato__nome">{{ c.candidato.nome }}</h3>
+                  <span class="candidato__data">
+                    <i class="ti ti-clock" aria-hidden="true"></i>
+                    Candidatou-se em {{ c.criadoEm | date: 'dd/MM/yyyy HH:mm' }}
+                  </span>
+                </div>
+                @if (!c.candidato.ativo) {
+                  <span class="selo">Conta inativa</span>
+                }
+              </header>
+
+              <ul class="candidato__infos">
+                <li>
+                  <i class="ti ti-mail" aria-hidden="true"></i>
+                  <a [href]="'mailto:' + c.candidato.email">{{ c.candidato.email }}</a>
+                </li>
+                <li>
+                  <i class="ti ti-phone" aria-hidden="true"></i>
+                  <a [href]="linkDeTelefone(c.candidato.telefone)">{{ formatarTelefone(c.candidato.telefone) }}</a>
+                </li>
+                <li>
+                  <i class="ti ti-id" aria-hidden="true"></i>
+                  <span>{{ formatarCpf(c.candidato.cpf) }}</span>
+                </li>
+                <li>
+                  <i class="ti ti-map-pin" aria-hidden="true"></i>
+                  <span>{{ c.candidato.cidade }}</span>
+                </li>
+                <li>
+                  <i class="ti ti-briefcase" aria-hidden="true"></i>
+                  <span>{{ c.candidato.areaDeInteresse }}</span>
+                </li>
+              </ul>
+
+              <footer class="candidato__rodape">
+                @if (c.curriculoUrl) {
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    (click)="baixarCurriculo(c)"
+                    [disabled]="baixandoId() === c.id"
+                  >
+                    <i class="ti ti-download" aria-hidden="true"></i>
+                    {{ baixandoId() === c.id ? 'Baixando...' : 'Baixar currículo' }}
+                  </button>
+                } @else {
+                  <span class="candidato__sem-curriculo">Sem currículo enviado</span>
+                }
+              </footer>
+            </article>
+          } @empty {
+            <div class="vazio">
+              <i class="ti ti-users" aria-hidden="true"></i>
+              <p>
+                {{ candidaturas().length === 0 ? 'Nenhuma candidatura recebida ainda.' : 'Nenhuma candidatura encontrada para essa busca.' }}
+              </p>
+            </div>
+          }
+        </div>
+      </section>
+
+    }
+  }
+</section>

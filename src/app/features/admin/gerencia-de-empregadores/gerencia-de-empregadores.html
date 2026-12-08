@@ -1,0 +1,19 @@
+@if (auth.isAdmin()) {
+
+  <button class="btn btn-primary" (click)="isModalOpen = true">Novo Empregador</button>
+
+  <app-empregador-form
+    [isOpen]="isModalOpen"
+    (closeModal)="isModalOpen = false"
+    (formSubmit)="cadastrarEmpregador($event)">
+  </app-empregador-form>
+
+  <div class="empregadores-grid">
+    @for (empregador of empregadores(); track empregador.id) {
+      <app-empregador-card [empregador]="empregador" (editar)="editarEmpregador($event)" />
+    } @empty {
+      <p class="empregadores-vazio">Nenhum empregador cadastrado.</p>
+    }
+  </div>
+
+}

@@ -1,0 +1,113 @@
+@if (isOpen) {
+<div class="modal-backdrop" (click)="fecharModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+   <h2>{{ modoEdicao ? 'Editar Vaga' : 'Cadastrar Nova Vaga' }}</h2>
+
+    <form [formGroup]="vagaForm" (ngSubmit)="onSubmit()">
+      <div class="modal-body">
+
+        <!-- Título -->
+        <div class="form-group">
+          <label for="titulo">Título da Vaga *</label>
+          <input id="titulo" type="text" formControlName="titulo" placeholder="Ex: Desenvolvedor Front-end Angular"
+            class="form-control" />
+          @if (vagaForm.get('titulo')?.invalid && vagaForm.get('titulo')?.touched) {
+          <small class="error-text">O título é obrigatório.</small>
+          }
+        </div>
+
+        <!-- Descrição -->
+        <div class="form-group">
+          <label for="descricao">Descrição *</label>
+          <textarea id="descricao" formControlName="descricao" rows="4"
+            placeholder="Descreva os requisitos e responsabilidades..." class="form-control"></textarea>
+          @if (vagaForm.get('descricao')?.invalid && vagaForm.get('descricao')?.touched) {
+          <small class="error-text">A descrição é obrigatória.</small>
+          }
+        </div>
+
+        <div class="form-row">
+          <!-- Área -->
+          <div class="form-group">
+            <label for="area">Área *</label>
+            <select id="area" formControlName="area" class="form-control">
+              <option [ngValue]="null" disabled>Selecione a área</option>
+              @for (area of areas$ | async; track area.id) {
+              <option [value]="area.id">{{ area.nome || area.nome || area }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Cidade -->
+          <div class="form-group">
+            <label for="cidade">Cidade *</label>
+            <select id="cidade" formControlName="cidade" class="form-control">
+              <option [ngValue]="null" disabled>Selecione a cidade</option>
+              @for (cidade of cidades$ | async; track cidade.id) {
+              <option [value]="cidade.id">{{ cidade.nome || cidade }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Tipo de Contrato -->
+          <div class="form-group">
+            <label for="tipoDeContrato">Tipo de Contrato *</label>
+            <select id="tipoDeContrato" formControlName="tipoDeContrato" class="form-control">
+              <option [ngValue]="null" disabled>Selecione o contrato</option>
+              @for (tipo of tiposDeContrato$ | async; track tipo.id) {
+              <option [value]="tipo.id">{{ tipo.nome || tipo }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Empregador (ID) -->
+          <div class="form-group">
+            <label for="empregador">Empregador *</label>
+            <select id="empregador" formControlName="empregador" class="form-control">
+              <option [ngValue]="null" disabled>Selecione o empregador</option>
+              @for (empregador of empregadores$ | async; track empregador.id) {
+              <option [value]="empregador.id">{{ empregador.nome || empregador }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Quantidade de Vagas -->
+          <div class="form-group">
+            <label for="quantidadeDeVagas">Quantidade de Vagas *</label>
+            <input id="quantidadeDeVagas" type="number" formControlName="quantidadeDeVagas" min="1"
+              class="form-control" />
+          </div>
+
+          <!-- Salário -->
+          <div class="form-group">
+            <label for="salario">Salário (R$)</label>
+            <input id="salario" type="number" step="0.01" formControlName="salario"
+              placeholder="A combinar (deixe vazio)" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-row-checkboxes">
+          <!-- Remoto -->
+          <div class="form-check">
+            <input type="checkbox" id="remoto" formControlName="remoto" />
+            <label for="remoto">Vaga Remota</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="fecharModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="vagaForm.invalid">
+          {{ modoEdicao ? 'Atualizar Vaga' : 'Cadastrar Vaga' }}
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>
+}

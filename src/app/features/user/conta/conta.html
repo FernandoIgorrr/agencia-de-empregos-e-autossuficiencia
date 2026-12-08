@@ -1,0 +1,203 @@
+<section class="conta">
+  <header class="conta__topo">
+    <h1>Minha conta</h1>
+    <p>Atualize seus dados e a sua senha.</p>
+  </header>
+
+  @if (carregando()) {
+    <p class="conta__mensagem">Carregando seus dados...</p>
+  } @else if (erroAoCarregar()) {
+    <div class="conta__mensagem conta__mensagem--erro">
+      <p>Não foi possível carregar seus dados.</p>
+      <button type="button" class="btn" (click)="carregar()">Tentar novamente</button>
+    </div>
+  } @else {
+
+    <!-- ================= Meus dados ================= -->
+    <form class="conta-card" [formGroup]="dadosForm" (ngSubmit)="salvarDados()" novalidate>
+      <h2 class="conta-card__titulo">
+        <i class="ti ti-user" aria-hidden="true"></i> Meus dados
+      </h2>
+
+      <div class="form-group">
+        <label for="nome">Nome completo *</label>
+        <input id="nome" type="text" formControlName="nome" autocomplete="name" class="form-control" />
+        @if (d['nome'].invalid && d['nome'].touched) {
+          <small class="error-text">Informe seu nome completo.</small>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cpf">CPF *</label>
+          <input
+            id="cpf"
+            type="text"
+            inputmode="numeric"
+            formControlName="cpf"
+            autocomplete="off"
+            maxlength="14"
+            placeholder="000.000.000-00"
+            class="form-control"
+            (input)="aoDigitarCpf($event)"
+          />
+          @if (d['cpf'].invalid && d['cpf'].touched) {
+            <small class="error-text">
+              {{ d['cpf'].hasError('required') ? 'Informe seu CPF.' : 'CPF inválido.' }}
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Telefone *</label>
+          <input
+            id="telefone"
+            type="tel"
+            formControlName="telefone"
+            autocomplete="tel"
+            maxlength="15"
+            placeholder="(00) 00000-0000"
+            class="form-control"
+            (input)="aoDigitarTelefone($event)"
+          />
+          @if (d['telefone'].invalid && d['telefone'].touched) {
+            <small class="error-text">
+              {{ d['telefone'].hasError('required') ? 'Informe seu telefone.' : 'Informe o telefone com DDD.' }}
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+
+        <div class="campo-com-botao">
+          <input id="email" type="email" formControlName="email" class="form-control" />
+          <button
+            type="button"
+            class="btn"
+            (click)="solicitarTrocaDeEmail()"
+            [disabled]="solicitandoTrocaDeEmail()"
+          >
+            <i class="ti ti-pencil" aria-hidden="true"></i>
+            {{ solicitandoTrocaDeEmail() ? 'Enviando...' : 'Alterar e-mail' }}
+          </button>
+        </div>
+
+        @if (linkDeEmailEnviado()) {
+          <small class="aviso-sucesso">
+            Enviamos um link para o seu e-mail atual. Abra-o para escolher o novo e-mail.
+          </small>
+        } @else {
+          <small class="dica">
+            O e-mail é o seu login. Para trocá-lo, enviamos um link de confirmação para o e-mail atual.
+          </small>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cidade">Cidade *</label>
+          <select id="cidade" formControlName="cidade" class="form-control">
+            <option [ngValue]="null" disabled>Selecione a cidade</option>
+            @for (cidade of cidades(); track cidade.id) {
+              <option [value]="cidade.id">{{ cidade.nome }}</option>
+            }
+          </select>
+          @if (d['cidade'].invalid && d['cidade'].touched) {
+            <small class="error-text">Selecione sua cidade.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="areaDeInteresse">Área de interesse *</label>
+          <select id="areaDeInteresse" formControlName="areaDeInteresse" class="form-control">
+            <option [ngValue]="null" disabled>Selecione a área</option>
+            @for (area of areas(); track area.id) {
+              <option [value]="area.id">{{ area.nome }}</option>
+            }
+          </select>
+          @if (d['areaDeInteresse'].invalid && d['areaDeInteresse'].touched) {
+            <small class="error-text">Selecione uma área de interesse.</small>
+          }
+        </div>
+      </div>
+
+      <div class="conta-card__rodape">
+        <button type="submit" class="btn btn-primary" [disabled]="salvandoDados() || dadosForm.pristine">
+          {{ salvandoDados() ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- ================= Alterar senha ================= -->
+    <form class="conta-card" [formGroup]="senhaForm" (ngSubmit)="alterarSenha()" novalidate>
+      <h2 class="conta-card__titulo">
+        <i class="ti ti-lock" aria-hidden="true"></i> Alterar senha
+      </h2>
+
+      <div class="form-group">
+        <label for="senhaAtual">Senha atual *</label>
+        <input
+          id="senhaAtual"
+          [type]="mostrarSenhas() ? 'text' : 'password'"
+          formControlName="senhaAtual"
+          autocomplete="current-password"
+          class="form-control"
+        />
+        @if (s['senhaAtual'].invalid && s['senhaAtual'].touched) {
+          <small class="error-text">Informe sua senha atual.</small>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="novaSenha">Nova senha *</label>
+          <input
+            id="novaSenha"
+            [type]="mostrarSenhas() ? 'text' : 'password'"
+            formControlName="novaSenha"
+            autocomplete="new-password"
+            placeholder="Mínimo de 8 caracteres"
+            class="form-control"
+          />
+          @if (s['novaSenha'].invalid && s['novaSenha'].touched) {
+            <small class="error-text">
+              {{ s['novaSenha'].hasError('required') ? 'Informe a nova senha.' : 'A senha deve ter no mínimo 8 caracteres.' }}
+            </small>
+          } @else if (senhaForm.hasError('senhaIgualAtual') && s['novaSenha'].touched) {
+            <small class="error-text">A nova senha deve ser diferente da atual.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar nova senha *</label>
+          <input
+            id="confirmarSenha"
+            [type]="mostrarSenhas() ? 'text' : 'password'"
+            formControlName="confirmarSenha"
+            autocomplete="new-password"
+            class="form-control"
+          />
+          @if (s['confirmarSenha'].invalid && s['confirmarSenha'].touched) {
+            <small class="error-text">Confirme a nova senha.</small>
+          } @else if (senhaForm.hasError('senhasDiferentes') && s['confirmarSenha'].touched) {
+            <small class="error-text">As senhas não conferem.</small>
+          }
+        </div>
+      </div>
+
+      <label class="mostrar-senhas">
+        <input type="checkbox" [checked]="mostrarSenhas()" (change)="mostrarSenhas.set(!mostrarSenhas())" />
+        Mostrar senhas
+      </label>
+
+      <div class="conta-card__rodape">
+        <button type="submit" class="btn btn-primary" [disabled]="salvandoSenha()">
+          {{ salvandoSenha() ? 'Alterando...' : 'Alterar senha' }}
+        </button>
+      </div>
+    </form>
+
+  }
+</section>
