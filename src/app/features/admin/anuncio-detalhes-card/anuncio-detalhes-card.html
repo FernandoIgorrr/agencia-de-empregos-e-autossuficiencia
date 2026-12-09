@@ -11,8 +11,7 @@
       <button type="button" class="btn" (click)="recarregar()">Tentar novamente</button>
     </div>
   } @else {
-    @if (vaga(); as v) {
-
+    @if (anuncio(); as v) {
       <!-- ================= Dados da vaga ================= -->
       <article class="vaga">
         <header class="vaga__topo">
@@ -22,14 +21,16 @@
               <i class="ti ti-building" aria-hidden="true"></i> {{ v.empregador }}
             </p>
           </div>
-          <span class="selo" [class.selo--ativa]="v.ativo">{{ v.ativo ? 'Ativa' : 'Inativa' }}</span>
+          <span class="selo" [class.selo--ativa]="v.status === AnuncioStatus.ATIVO">{{ v.status }}</span>
         </header>
 
         <div class="vaga__tags">
           <span class="tag tag--area">{{ v.area }}</span>
           <span class="tag">{{ v.tipoDeContrato }}</span>
           @if (v.remoto) {
-            <span class="tag tag--remoto"><i class="ti ti-home" aria-hidden="true"></i> Remoto</span>
+            <span class="tag tag--remoto"
+              ><i class="ti ti-home" aria-hidden="true"></i> Remoto</span
+            >
           }
         </div>
 
@@ -37,7 +38,10 @@
           <li><i class="ti ti-map-pin" aria-hidden="true"></i> {{ v.cidade }}</li>
           <li><i class="ti ti-cash" aria-hidden="true"></i> {{ salarioFormatado() }}</li>
           <li><i class="ti ti-users" aria-hidden="true"></i> {{ textoQuantidade() }}</li>
-          <li><i class="ti ti-clock" aria-hidden="true"></i> Publicada em {{ v.publicadoEm | date: 'dd/MM/yyyy' }}</li>
+          <li>
+            <i class="ti ti-clock" aria-hidden="true"></i> Publicada em
+            {{ v.publicadoEm | date: 'dd/MM/yyyy' }}
+          </li>
         </ul>
 
         <h2 class="vaga__subtitulo">Descrição</h2>
@@ -51,18 +55,30 @@
             <h2 class="candidaturas__titulo">
               Candidaturas <span class="contador">{{ candidaturas().length }}</span>
             </h2>
-            <p class="candidaturas__sub">Quem se candidatou a esta vaga e o currículo de cada um.</p>
+            <p class="candidaturas__sub">
+              Quem se candidatou a esta vaga e o currículo de cada um.
+            </p>
           </div>
-
-          <button
-            type="button"
-            class="btn btn-primary"
-            (click)="baixarTodos()"
-            [disabled]="!podeBaixarTodos() || baixandoZip()"
-          >
-            <i class="ti ti-file-zip" aria-hidden="true"></i>
-            {{ baixandoZip() ? 'Gerando ZIP...' : 'Baixar todos (ZIP)' }}
-          </button>
+          @if (anuncio()!.status === AnuncioStatus.ENCERRADO) {
+            <button
+              type="button"
+              class="btn-disable"
+              [disabled]="true"
+            >
+              <i class="ti ti-file-zip" aria-hidden="true"></i>
+              {{ baixandoZip() ? 'Gerando ZIP...' : 'Baixar todos (ZIP)' }}
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="baixarTodos()"
+              [disabled]="!podeBaixarTodos() || baixandoZip()"
+            >
+              <i class="ti ti-file-zip" aria-hidden="true"></i>
+              {{ baixandoZip() ? 'Gerando ZIP...' : 'Baixar todos (ZIP)' }}
+            </button>
+          }
         </header>
 
         @if (candidaturas().length > 0) {
@@ -77,13 +93,23 @@
                 (input)="filtro.set(busca.value)"
               />
               @if (filtro()) {
-                <button type="button" class="filtro__limpar" (click)="filtro.set('')" aria-label="Limpar busca">
+                <button
+                  type="button"
+                  class="filtro__limpar"
+                  (click)="filtro.set('')"
+                  aria-label="Limpar busca"
+                >
                   <i class="ti ti-x" aria-hidden="true"></i>
                 </button>
               }
             </div>
 
-            <select class="ordem" [value]="ordem()" (change)="aoMudarOrdem($event)" aria-label="Ordenar candidaturas">
+            <select
+              class="ordem"
+              [value]="ordem()"
+              (change)="aoMudarOrdem($event)"
+              aria-label="Ordenar candidaturas"
+            >
               <option value="recentes">Mais recentes</option>
               <option value="antigas">Mais antigas</option>
               <option value="nome">Nome (A–Z)</option>
@@ -99,7 +125,9 @@
           @for (c of candidaturasExibidas(); track c.id) {
             <article class="candidato">
               <header class="candidato__topo">
-                <div class="candidato__avatar" aria-hidden="true">{{ iniciais(c.candidato.nome) }}</div>
+                <div class="candidato__avatar" aria-hidden="true">
+                  {{ iniciais(c.candidato.nome) }}
+                </div>
                 <div class="candidato__quem">
                   <h3 class="candidato__nome">{{ c.candidato.nome }}</h3>
                   <span class="candidato__data">
@@ -119,7 +147,9 @@
                 </li>
                 <li>
                   <i class="ti ti-phone" aria-hidden="true"></i>
-                  <a [href]="linkDeTelefone(c.candidato.telefone)">{{ formatarTelefone(c.candidato.telefone) }}</a>
+                  <a [href]="linkDeTelefone(c.candidato.telefone)">{{
+                    formatarTelefone(c.candidato.telefone)
+                  }}</a>
                 </li>
                 <li>
                   <i class="ti ti-id" aria-hidden="true"></i>
@@ -155,13 +185,16 @@
             <div class="vazio">
               <i class="ti ti-users" aria-hidden="true"></i>
               <p>
-                {{ candidaturas().length === 0 ? 'Nenhuma candidatura recebida ainda.' : 'Nenhuma candidatura encontrada para essa busca.' }}
+                {{
+                  candidaturas().length === 0
+                    ? 'Nenhuma candidatura recebida ainda.'
+                    : 'Nenhuma candidatura encontrada para essa busca.'
+                }}
               </p>
             </div>
           }
         </div>
       </section>
-
     }
   }
 </section>

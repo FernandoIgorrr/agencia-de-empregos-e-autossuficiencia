@@ -9,6 +9,8 @@ import { AnuncioDeVagas } from '../../../core/models/anuncio-de-vagas.model';
 import { ToastService } from '../../../core/services/toast.service';
 import { Auth } from '../../../core/auth/auth';
 
+type Aba = 'ativas' | 'inativas' | 'apagadas';
+
 @Component({
   imports: [AnuncioDeVagasForm, AnuncioDeVagasCard],
   selector: 'app-gerencia-de-anuncios-de-vagas',
@@ -22,7 +24,7 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
   private toast = inject(ToastService);
   private stringUtil = inject(StringUtil);
 
-  aba = signal<'ativas' | 'inativas'>('ativas');
+  aba = signal<Aba>('ativas');
   anuncioEmEdicao = signal<AnuncioDeVagas | null>(null);
 
   filtro = signal('');
@@ -30,20 +32,32 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
   // listas como vieram da API, sem filtro de texto
   private ativasCarregadas = signal<AnuncioDeVagas[]>([]);
   private inativasCarregadas = signal<AnuncioDeVagas[]>([]);
+  private encerradasCarregadas = signal<AnuncioDeVagas[]>([]);
 
   // listas já com o filtro de texto aplicado
   vagasAtivas = computed(() => this.filtrar(this.ativasCarregadas()));
   vagasInativas = computed(() => this.filtrar(this.inativasCarregadas()));
+  vagasEncerradas = computed(() => this.filtrar(this.encerradasCarregadas()));
 
   // o que o grid mostra, de acordo com a aba selecionada
-  anunciosFiltrados = computed(() =>
-    this.aba() === 'ativas' ? this.vagasAtivas() : this.vagasInativas(),
-  );
+  anunciosFiltrados = computed(() => {
+    const vagasPorAba: Record<Aba, AnuncioDeVagas[]> = {
+      ativas: this.vagasAtivas(),
+      inativas: this.vagasInativas(),
+      apagadas: this.vagasEncerradas(),
+    };
+    return vagasPorAba[this.aba()];
+  });
 
   // total da aba sem o filtro de texto (usado em "X de Y anúncios")
-  totalDaAba = computed(() =>
-    this.aba() === 'ativas' ? this.ativasCarregadas().length : this.inativasCarregadas().length,
-  );
+  totalDaAba = computed(() => {
+    const totais: Record<Aba, number> = {
+      ativas: this.ativasCarregadas().length,
+      inativas: this.inativasCarregadas().length,
+      apagadas: this.encerradasCarregadas().length,
+    };
+    return totais[this.aba()];
+  });
 
   ngOnInit(): void {
     this.listarAnunciosDeVagas();
@@ -73,10 +87,12 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
     forkJoin({
       ativas: this.anuncioService.listarAtivas(),
       inativas: this.anuncioService.listarInativas(),
+      apagadas: this.anuncioService.listarEncerradas(),
     }).subscribe({
-      next: ({ ativas, inativas }) => {
+      next: ({ ativas, inativas, apagadas }) => {
         this.ativasCarregadas.set(ativas);
         this.inativasCarregadas.set(inativas);
+        this.encerradasCarregadas.set(apagadas);
       },
       error: () => this.toast.erro('Erro ao carregar anúncios de vagas.'),
     });
@@ -125,6 +141,15 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
       error: () => this.toast.erro('Erro ao reativar a vaga.'),
     });
   }
+  encerrarAnuncio(id: AnuncioDeVagas['id']): void {
+    this.anuncioService.encerrar(id).subscribe({
+      next: () => {
+        this.toast.sucesso('Vaga encerrada com sucesso!');
+        this.listarAnunciosDeVagas(); // atualiza as duas abas
+      },
+      error: () => this.toast.erro('Erro ao encerrar a vaga.'),
+    });
+  }
 }
 
 function textoBuscavel(a: AnuncioDeVagas): string {
@@ -136,7 +161,6 @@ function textoBuscavel(a: AnuncioDeVagas): string {
     a.tipoDeContrato,
     a.empregador,
     a.remoto ? 'remoto' : 'presencial',
-    a.ativo ? 'ativa' : 'inativa',
     a.salario ? String(a.salario) : 'a combinar',
     String(a.quantidadeDeVagas),
   ].join(' ');

@@ -126,7 +126,7 @@ export class AnuncioDeVagasForm implements OnChanges {
           ...payload,
           id: this.anuncio.id,
           publicadoEm: this.anuncio.publicadoEm,
-          ativo: this.anuncio.ativo,
+          status: this.anuncio.status,
         } as AnuncioDeVagasCadastroDTO);
       } else {
         this.formSubmit.emit(payload);

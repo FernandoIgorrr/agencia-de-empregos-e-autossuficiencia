@@ -7,3 +7,13 @@
 
   cursor: pointer;
 }
+
+.btn-disable {
+  background: white;
+  color: var(--cor-disabled);
+  border: 1px solid var(--cor-disabled);
+  padding: 8px 16px;
+  border-radius: var(--raio-botao);
+
+  cursor: pointer;
+}

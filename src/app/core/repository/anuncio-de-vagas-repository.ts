@@ -28,6 +28,12 @@ export class AnuncioDeVagasRepository {
   listarInativas(): Observable<AnuncioDeVagas[]> {
     return this.http.get<AnuncioDeVagas[]>(`${(this.apiUrl)}/inativas`)
   }
+  /**
+   * Retorna a lista completa de anúncio de vagas encerradas
+   */
+  listarEncerradas(): Observable<AnuncioDeVagas[]> {
+    return this.http.get<AnuncioDeVagas[]>(`${(this.apiUrl)}/encerradas`)
+  }
 
   /**
    * Exemplo opcional buscando por ID
@@ -54,5 +60,8 @@ export class AnuncioDeVagasRepository {
   }
   ativar(anuncioId: UUID): Observable<void>{
     return this.http.patch<void>(`${this.apiUrl}/${anuncioId}/ativar`,{});
+  }
+  encerrar(anuncioId: UUID): Observable<void>{
+    return this.http.patch<void>(`${this.apiUrl}/${anuncioId}/encerrar`,{});
   }
 }

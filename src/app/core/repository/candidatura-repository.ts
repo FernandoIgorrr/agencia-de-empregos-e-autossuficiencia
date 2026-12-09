@@ -24,6 +24,9 @@ export class CandidaturaRepository {
   listarMinhas(): Observable<AnuncioDeVagas['id'][]> {
     return this.http.get<AnuncioDeVagas['id'][]>(`${this.apiUrl}/minhas`);
   }
+  listarMinhasAbertas(): Observable<AnuncioDeVagas['id'][]> {
+    return this.http.get<AnuncioDeVagas['id'][]>(`${this.apiUrl}/minhas/abertas`);
+  }
 
   listarPorAnuncio(anuncioId: AnuncioDeVagas['id']): Observable<CandidaturaParaListarDTO[]> {
     return this.http.get<CandidaturaParaListarDTO[]>(`${this.apiUrl}/listar-por-anuncio/${anuncioId}`);

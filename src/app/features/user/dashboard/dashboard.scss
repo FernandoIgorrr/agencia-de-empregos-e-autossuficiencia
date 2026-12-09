@@ -1,0 +1,294 @@
+// o padding e a borda ficam dentro da largura
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  &__mensagem {
+    padding: 48px 0;
+    text-align: center;
+    color: #8a949b;
+
+    &--erro {
+      color: #c62828;
+    }
+  }
+
+  &__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.7rem;
+      color: #1d2327;
+    }
+
+    p {
+      margin: 0;
+      color: #5f6b73;
+    }
+  }
+
+  &__atalhos {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+  }
+}
+
+// ---------- Números ----------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e3f1f7;
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+  }
+
+  &__valor {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1d2327;
+  }
+
+  &__rotulo {
+    font-size: 0.85rem;
+    color: #5f6b73;
+  }
+}
+
+// ---------- Blocos de vagas ----------
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #1d2327;
+    }
+  }
+
+  &__ver-mais {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+}
+
+.vagas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: start; // só o card aberto cresce
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  text-align: center;
+  color: #8a949b;
+
+  i {
+    font-size: 2.4rem;
+  }
+
+  p {
+    margin: 8px 0 4px;
+  }
+
+  a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+}
+
+// ---------- Painéis (candidaturas e áreas) ----------
+.paineis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1d2327;
+
+    i {
+      color: var(--cor-primaria);
+    }
+  }
+
+  &__vazio {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #8a949b;
+  }
+
+  &__nota {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #8a949b;
+  }
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f2;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__titulo {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1d2327;
+  }
+
+  &__sub {
+    font-size: 0.8rem;
+    color: #8a949b;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2e7d32;
+
+  &--destaque {
+    margin-left: 6px;
+    background: #e3f1f7;
+    color: var(--cor-primaria);
+  }
+}
+
+// barras de "áreas com mais vagas"
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__rotulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    color: #333;
+  }
+
+  &__trilho {
+    height: 8px;
+    border-radius: 999px;
+    background: #eef0f2;
+    overflow: hidden;
+  }
+
+  &__preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    background: #9dc9dc;
+    transition: width 0.4s ease;
+
+    &--minha {
+      background: var(--cor-primaria);
+    }
+  }
+}

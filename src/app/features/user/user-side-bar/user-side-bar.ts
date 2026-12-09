@@ -19,5 +19,8 @@ export class UserSideBar {
   auth = inject(Auth);
   sidebarService = inject(Sidebar);
 
-  readonly items: SidebarItem[] = [{ icon: 'ti-settings', label: 'Conta', route: 'user/conta' }];
+  readonly items: SidebarItem[] = [
+    { icon: 'ti-layout-dashboard', label: 'Dashboard', route: 'user/dashboard' },
+    { icon: 'ti-settings', label: 'Conta', route: 'user/conta' },
+  ];
 }

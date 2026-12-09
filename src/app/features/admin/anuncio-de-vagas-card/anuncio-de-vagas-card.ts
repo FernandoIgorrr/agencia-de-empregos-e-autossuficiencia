@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, output, input, signal } from '@angular/core';
-import { AnuncioDeVagas } from '../../../core/models/anuncio-de-vagas.model';
+import { AnuncioDeVagas, AnuncioStatus } from '../../../core/models/anuncio-de-vagas.model';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -13,7 +13,11 @@ export class AnuncioDeVagasCard {
   anuncio = input.required<AnuncioDeVagas>();
   desativar = output<AnuncioDeVagas['id']>();
   ativar = output<AnuncioDeVagas['id']>();
+  encerrar = output<AnuncioDeVagas['id']>();
   editar = output<AnuncioDeVagas>();
+
+    protected readonly AnuncioStatus = AnuncioStatus;
+
 
   modoAdmin = input(true);
 
@@ -23,6 +27,7 @@ export class AnuncioDeVagasCard {
   expandido = signal(false);
   confirmando_desativacao = signal(false);
   confirmando_ativacao = signal(false);
+  confirmando_encerramento = signal(false);
 
   // salário null ou 0 significa "a combinar"
   salarioFormatado = computed(() => {
@@ -56,6 +61,11 @@ export class AnuncioDeVagasCard {
   confirmarAtivacao(): void {
     this.ativar.emit(this.anuncio().id);
     this.confirmando_ativacao.set(false);
+  }
+
+  confirmarEncerramento(): void {
+    this.encerrar.emit(this.anuncio().id);
+    this.confirmando_encerramento.set(false);
   }
 
 

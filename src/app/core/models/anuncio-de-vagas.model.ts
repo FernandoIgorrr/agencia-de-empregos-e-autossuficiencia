@@ -10,7 +10,13 @@ export interface AnuncioDeVagas {
   tipoDeContrato: string;
   empregador: string;
   publicadoEm: Date;
-  ativo: boolean;
+  status: AnuncioStatus;
   salario: number;
   quantidadeDeVagas: number;
+}
+
+export enum AnuncioStatus {
+  ATIVO = 'ATIVO',
+  INATIVO = 'INATIVO',
+  ENCERRADO = 'ENCERRADO',
 }

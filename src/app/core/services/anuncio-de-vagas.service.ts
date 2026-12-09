@@ -16,6 +16,10 @@ export class AnuncioDeVagasService {
     return this.anuncioDeVagasRepository.listarInativas();
   }
 
+  listarEncerradas(){
+    return this.anuncioDeVagasRepository.listarEncerradas();
+  }
+
   cadastrar(anuncio: Omit<AnuncioDeVagasCadastroDTO, 'id'>) {
     return this.anuncioDeVagasRepository.cadastrar(anuncio);
   }
@@ -29,6 +33,9 @@ export class AnuncioDeVagasService {
   }
   ativar(aunincioId: UUID){
     return this.anuncioDeVagasRepository.ativar(aunincioId);
+  }
+  encerrar(aunincioId: UUID){
+    return this.anuncioDeVagasRepository.encerrar(aunincioId);
   }
 
   buscarPorId(id: UUID) {

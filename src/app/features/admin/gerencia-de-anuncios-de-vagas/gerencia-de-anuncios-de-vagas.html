@@ -42,6 +42,16 @@
     >
       Inativas <span class="aba__contador">{{ vagasInativas().length }}</span>
     </button>
+    <button
+      type="button"
+      role="tab"
+      class="aba"
+      [class.aba--selecionada]="aba() === 'apagadas'"
+      [attr.aria-selected]="aba() === 'apagadas'"
+      (click)="aba.set('apagadas')"
+    >
+      Apagadas <span class="aba__contador">{{ vagasEncerradas().length }}</span>
+    </button>
   </div>
 
   <p class="filtro__contagem">
@@ -62,7 +72,9 @@
   [anuncio]="anuncio"
   (desativar)="desativarAnuncio($event)"
   (ativar)="ativarAnuncio($event)"
-  (editar)="editarAnuncio($event)" />
+  (editar)="editarAnuncio($event)"
+  (encerrar)="encerrarAnuncio($event)"
+   />
     } @empty {
       <p class="vagas-vazio">
         {{ aba() === 'ativas' ? 'Nenhuma vaga ativa encontrada.' : 'Nenhuma vaga inativa encontrada.' }}

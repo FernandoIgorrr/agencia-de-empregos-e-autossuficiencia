@@ -1,12 +1,15 @@
 <article
   class="vaga-card"
-  [class.vaga-card--inativa]="!anuncio().ativo"
+  role="button"
+  [class.vaga-card--inativa]="anuncio().status !== AnuncioStatus.ATIVO"
   [class.vaga-card--expandido]="expandido()"
   [class.vaga-card--candidatado]="candidatado()"
   tabindex="0"
   [attr.aria-expanded]="expandido()"
   (click)="alternar()"
   (keydown.enter)="$event.target === $event.currentTarget && alternar()"
+    (keydown.space)="$event.target === $event.currentTarget && $event.preventDefault(); $event.target === $event.currentTarget && alternar()"
+
 >
   <header class="vaga-card__header">
     <div class="vaga-card__titulos">
@@ -19,8 +22,8 @@
 
     <div class="vaga-card__lado">
       @if (modoAdmin()) {
-        <span class="status" [class.status--ativa]="anuncio().ativo">
-          {{ anuncio().ativo ? 'Ativa' : 'Inativa' }}
+        <span class="status" [class.status--ativa]="anuncio().status === AnuncioStatus.ATIVO">
+          {{ anuncio().status }}
         </span>
       }
       @if (candidatado()) {
@@ -114,8 +117,36 @@
         </div>
 
       <!-- CASO 3: Exibição Normal (Botões Editar + Ativar/Desativar) -->
-      } @else {
+      } @else if (confirmando_encerramento()) {
+        <p class="vaga-card__confirmacao">
+          Encerrar esta vaga? Ela será removida permanentemente do sistema.
+        </p>
+        <div class="vaga-card__confirmacao-botoes">
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--perigo"
+            (click)="confirmarEncerramento()"
+          >
+            Sim, encerrar
+          </button>
+          <button
+            type="button"
+            class="vaga-card__btn vaga-card__btn--neutro"
+            (click)="confirmando_encerramento.set(false)"
+          >
+            Cancelar
+          </button>
+        </div>
+
+      }
+
+
+
+      @else {
         <div class="vaga-card__botoes">
+        @if(!(anuncio().status === AnuncioStatus.ENCERRADO)) {
+
+
           <button
             type="button"
             class="vaga-card__btn vaga-card__btn--neutro"
@@ -124,7 +155,8 @@
             <i class="ti ti-pencil" aria-hidden="true"></i> Editar
           </button>
 
-          @if (anuncio().ativo) {
+          }
+          @if (anuncio().status === AnuncioStatus.ATIVO) {
             <button
               type="button"
               class="vaga-card__btn vaga-card__btn--perigo"
@@ -132,13 +164,20 @@
             >
               <i class="ti ti-eye-off" aria-hidden="true"></i> Desativar vaga
             </button>
-          } @else {
+          } @else if (anuncio().status === AnuncioStatus.INATIVO) {
             <button
               type="button"
               class="vaga-card__btn vaga-card__btn--success"
               (click)="confirmando_ativacao.set(true)"
             >
               <i class="ti ti-eye" aria-hidden="true"></i> Ativar vaga
+            </button>
+            <button
+              type="button"
+              class="vaga-card__btn vaga-card__btn--perigo"
+              (click)="confirmando_encerramento.set(true)"
+            >
+              <i class="ti ti-trash" aria-hidden="true"></i> Encerrar vaga
             </button>
           }
 
@@ -153,10 +192,16 @@
 
         </div>
 
-        @if (!anuncio().ativo) {
+        @if (anuncio().status === AnuncioStatus.INATIVO) {
           <p class="vaga-card__aviso">
             <i class="ti ti-info-circle" aria-hidden="true"></i>
             Esta vaga está desativada e não aparece para os candidatos.
+          </p>
+        }
+        @else if(anuncio().status === AnuncioStatus.ENCERRADO) {
+          <p class="vaga-card__aviso">
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+            Esta vaga está encerrada.
           </p>
         }
       }

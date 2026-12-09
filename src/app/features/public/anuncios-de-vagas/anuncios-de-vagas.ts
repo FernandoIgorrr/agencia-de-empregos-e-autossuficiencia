@@ -230,7 +230,6 @@ function textoBuscavel(a: AnuncioDeVagas): string {
     a.tipoDeContrato,
     a.empregador,
     a.remoto ? 'remoto' : 'presencial',
-    a.ativo ? 'ativa' : 'inativa',
     a.salario ? String(a.salario) : 'a combinar',
     String(a.quantidadeDeVagas),
   ].join(' ');

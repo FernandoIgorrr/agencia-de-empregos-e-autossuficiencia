@@ -7,7 +7,7 @@ import { AnuncioDeVagasService } from '../../../core/services/anuncio-de-vagas.s
 import { CandidaturaService } from '../../../core/services/candidatura.service';
 import { StringUtil } from '../../../core/services/string.util';
 import { ToastService } from '../../../core/services/toast.service';
-import { AnuncioDeVagas } from '../../../core/models/anuncio-de-vagas.model';
+import { AnuncioDeVagas, AnuncioStatus } from '../../../core/models/anuncio-de-vagas.model';
 import { CandidaturaParaListarDTO } from '../../../core/dto/candidatura-para-listar-dto';
 import { formatarCpf, formatarTelefone, somenteDigitos } from '../../../core/utils/validacoes.util';
 import { salvarArquivo } from '../../../core/utils/download.utils';
@@ -29,11 +29,14 @@ export class AnuncioDetalhesCard {
   private toast = inject(ToastService);
   private stringUtil = inject(StringUtil);
 
+      protected readonly AnuncioStatus = AnuncioStatus;
+
+
   // usadas no template
   readonly formatarCpf = formatarCpf;
   readonly formatarTelefone = formatarTelefone;
 
-  vaga = signal<AnuncioDeVagas | null>(null);
+  anuncio = signal<AnuncioDeVagas | null>(null);
   candidaturas = signal<CandidaturaParaListarDTO[]>([]);
   carregando = signal(true);
   erro = signal(false);
@@ -46,13 +49,13 @@ export class AnuncioDetalhesCard {
   baixandoZip = signal(false);
 
   salarioFormatado = computed(() => {
-    const salario = this.vaga()?.salario;
+    const salario = this.anuncio()?.salario;
     if (!salario) return 'A combinar';
     return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(salario);
   });
 
   textoQuantidade = computed(() => {
-    const qtd = this.vaga()?.quantidadeDeVagas ?? 0;
+    const qtd = this.anuncio()?.quantidadeDeVagas ?? 0;
     return qtd === 1 ? '1 vaga' : `${qtd} vagas`;
   });
 
@@ -93,7 +96,7 @@ export class AnuncioDetalhesCard {
       candidaturas: this.candidaturaService.listarPorAnuncio(id),
     }).subscribe({
       next: ({ vaga, candidaturas }) => {
-        this.vaga.set(vaga);
+        this.anuncio.set(vaga);
         this.candidaturas.set(candidaturas);
         this.carregando.set(false);
       },
@@ -124,7 +127,7 @@ export class AnuncioDetalhesCard {
   }
 
   baixarTodos(): void {
-    const vaga = this.vaga();
+    const vaga = this.anuncio();
     if (!vaga) return;
 
     this.baixandoZip.set(true);

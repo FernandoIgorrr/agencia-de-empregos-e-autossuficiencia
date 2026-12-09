@@ -13,6 +13,9 @@ export class CandidaturaService {
   listarMinhas() {
     return this.candidaturaRepository.listarMinhas();
   }
+  listarMinhasAbertas() {
+    return this.candidaturaRepository.listarMinhasAbertas();
+  }
 
   listarPorAnuncio(anuncioId: AnuncioDeVagas['id']) {
     return this.candidaturaRepository.listarPorAnuncio(anuncioId);

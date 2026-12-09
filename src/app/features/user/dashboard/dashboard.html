@@ -1,0 +1,197 @@
+<section class="dashboard">
+
+  @if (carregando()) {
+    <p class="dashboard__mensagem">Carregando o seu painel...</p>
+  } @else if (erro()) {
+    <div class="dashboard__mensagem dashboard__mensagem--erro">
+      <p>Não foi possível carregar o seu painel.</p>
+      <button type="button" class="btn" (click)="carregar()">Tentar novamente</button>
+    </div>
+  } @else {
+    @if (candidato(); as c) {
+
+      <!-- ================= Topo ================= -->
+      <header class="dashboard__topo">
+        <div>
+          <h1>{{ saudacao }}, {{ primeiroNome() }}!</h1>
+          <p>
+            Veja as vagas abertas em <strong>{{ c.areaDeInteresse }}</strong> e acompanhe as suas candidaturas.
+          </p>
+        </div>
+
+        <nav class="dashboard__atalhos" aria-label="Atalhos">
+          <a routerLink="/vagas" class="btn btn-primary">
+            <i class="ti ti-search" aria-hidden="true"></i> Ver todas as vagas
+          </a>
+          <a routerLink="/user/conta" class="btn">
+            <i class="ti ti-settings" aria-hidden="true"></i> Minha conta
+          </a>
+        </nav>
+      </header>
+
+      <!-- ================= Números ================= -->
+      <div class="stats">
+        <article class="stat">
+          <div class="stat__icone"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ vagasDaArea().length }}</span>
+            <span class="stat__rotulo">na sua área</span>
+          </div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__icone"><i class="ti ti-world" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ totalAbertas() }}</span>
+            <span class="stat__rotulo">vagas abertas</span>
+          </div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__icone"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ novasNaSemana() }}</span>
+            <span class="stat__rotulo">novas esta semana</span>
+          </div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__icone"><i class="ti ti-send" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ totalCandidaturas() }}</span>
+            <span class="stat__rotulo">suas candidaturas</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Botão que aparece dentro de cada card de vaga -->
+      <ng-template #acao let-vaga>
+        @if (jaCandidatou(vaga)) {
+          <button type="button" class="btn" disabled>
+            <i class="ti ti-circle-check" aria-hidden="true"></i> Candidatura enviada
+          </button>
+        } @else {
+          <button type="button" class="btn btn-primary" (click)="candidatar(vaga)">Candidatar-se</button>
+        }
+      </ng-template>
+
+      <!-- ================= Vagas na sua área ================= -->
+      <section class="bloco">
+        <header class="bloco__topo">
+          <h2>Vagas na sua área</h2>
+          @if (restantesNaArea() > 0) {
+            <a routerLink="/vagas" class="bloco__ver-mais">
+              Ver mais {{ restantesNaArea() }} {{ restantesNaArea() === 1 ? 'vaga' : 'vagas' }}
+            </a>
+          }
+        </header>
+
+        <div class="vagas-grid">
+          @for (vaga of vagasDaAreaExibidas(); track vaga.id) {
+            <app-anuncio-de-vagas-card [anuncio]="vaga" [modoAdmin]="false" [candidatado]="jaCandidatou(vaga)">
+              <ng-container *ngTemplateOutlet="acao; context: { $implicit: vaga }" />
+            </app-anuncio-de-vagas-card>
+          } @empty {
+            <div class="vazio">
+              <i class="ti ti-mood-empty" aria-hidden="true"></i>
+              <p>Ainda não há vagas abertas em {{ c.areaDeInteresse }}.</p>
+              <a routerLink="/vagas">Ver as vagas de outras áreas</a>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- ================= Candidaturas + áreas ================= -->
+      <div class="paineis">
+        <section class="painel">
+          <h2 class="painel__titulo">
+            <i class="ti ti-send" aria-hidden="true"></i> Suas candidaturas
+          </h2>
+
+          @if (minhasCandidaturasExibidas().length > 0) {
+            <ul class="lista">
+              @for (vaga of minhasCandidaturasExibidas(); track vaga.id) {
+                <li class="lista__item">
+                  <div>
+                    <span class="lista__titulo">{{ vaga.titulo }}</span>
+                    <span class="lista__sub">{{ vaga.empregador }} · {{ vaga.cidade }}</span>
+                  </div>
+                  <span class="chip"><i class="ti ti-circle-check" aria-hidden="true"></i> Enviada</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="painel__vazio">Você ainda não se candidatou a nenhuma vaga aberta.</p>
+          }
+
+          @if (candidaturasEncerradas() > 0) {
+            <p class="painel__nota">
+              + {{ candidaturasEncerradas() }}
+              {{ candidaturasEncerradas() === 1 ? 'candidatura' : 'candidaturas' }} em vagas já encerradas.
+            </p>
+          }
+        </section>
+
+        <section class="painel">
+          <h2 class="painel__titulo">
+            <i class="ti ti-chart-bar" aria-hidden="true"></i> Áreas com mais vagas
+          </h2>
+
+          @if (areasComMaisVagas().length > 0) {
+            <ul class="barras">
+              @for (area of areasComMaisVagas(); track area.nome) {
+                <li>
+                  <div class="barras__rotulo">
+                    <span>
+                      {{ area.nome }}
+                      @if (area.minha) {
+                        <span class="chip chip--destaque">Sua área</span>
+                      }
+                    </span>
+                    <strong>{{ area.total }}</strong>
+                  </div>
+                  <div class="barras__trilho">
+                    <div
+                      class="barras__preenchimento"
+                      [class.barras__preenchimento--minha]="area.minha"
+                      [style.width.%]="area.percentual"
+                    ></div>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="painel__vazio">Ainda não há vagas abertas.</p>
+          }
+        </section>
+      </div>
+
+      <!-- ================= Outras vagas na cidade ================= -->
+      @if (outrasNaCidade().length > 0) {
+        <section class="bloco">
+          <header class="bloco__topo">
+            <h2>Outras vagas na sua cidade ou remotas</h2>
+            <a routerLink="/vagas" class="bloco__ver-mais">Ver todas</a>
+          </header>
+
+          <div class="vagas-grid">
+            @for (vaga of outrasNaCidade(); track vaga.id) {
+              <app-anuncio-de-vagas-card [anuncio]="vaga" [modoAdmin]="false" [candidatado]="jaCandidatou(vaga)">
+                <ng-container *ngTemplateOutlet="acao; context: { $implicit: vaga }" />
+              </app-anuncio-de-vagas-card>
+            }
+          </div>
+        </section>
+      }
+
+    }
+  }
+</section>
+
+<app-candidatura-form
+  [isOpen]="vagaSelecionada() !== null"
+  [vaga]="vagaSelecionada()"
+  [enviando]="enviando()"
+  (closeModal)="vagaSelecionada.set(null)"
+  (enviar)="enviarCandidatura($event)"
+/>
