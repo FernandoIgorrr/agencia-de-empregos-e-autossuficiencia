@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "agencia-de-empregos-e-autossuficiencia": {
+    "aea-front-end": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -71,10 +71,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "agencia-de-empregos-e-autossuficiencia:build:production"
+              "buildTarget": "aea-front-end:build:production"
             },
             "development": {
-              "buildTarget": "agencia-de-empregos-e-autossuficiencia:build:development"
+              "buildTarget": "aea-front-end:build:development"
             }
           },
           "defaultConfiguration": "development"

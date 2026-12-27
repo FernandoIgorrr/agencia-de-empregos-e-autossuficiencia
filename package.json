@@ -1,5 +1,5 @@
 {
-  "name": "agencia-de-empregos-e-autossuficiencia",
+  "name": "aea-front-end",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:agencia-de-empregos-e-autossuficiencia": "node dist/agencia-de-empregos-e-autossuficiencia/server/server.mjs"
+    "serve:ssr:aea-front-end": "node dist/aea-front-end/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@12.0.2",
