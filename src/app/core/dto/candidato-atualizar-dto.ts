@@ -3,5 +3,5 @@ export interface CandidatoAtualizarDTO {
   cpf: string;
   telefone: string;
   cidadeId: number;
-  areaDeInteresseId: number;
+  areasDeInteresseIds: number[];
 }

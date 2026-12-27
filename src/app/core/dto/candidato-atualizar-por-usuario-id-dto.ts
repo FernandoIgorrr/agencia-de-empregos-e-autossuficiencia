@@ -5,5 +5,5 @@ export interface CandidatoAtualizarPorUsuarioIdDTO {
   email: string;
   telefone: string;
   cidadeId: number;
-  areaDeInteresseId: number;
+  areasDeInteresseIds: number[];
 }

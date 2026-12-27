@@ -27,10 +27,13 @@ export class CandidaturaService {
 
   baixarCurriculo(candidaturaId: number) {
     return this.candidaturaRepository.baixarCurriculo(candidaturaId);
-}
+  }
 
-baixarTodosOsCurriculos(anuncioId: AnuncioDeVagas['id']) {
-  return this.candidaturaRepository.baixarTodosOsCurriculos(anuncioId);
-}
+  baixarTodosOsCurriculos(anuncioId: AnuncioDeVagas['id']) {
+    return this.candidaturaRepository.baixarTodosOsCurriculos(anuncioId);
+  }
 
+  resumo() {
+    return this.candidaturaRepository.resumo();
+  }
 }

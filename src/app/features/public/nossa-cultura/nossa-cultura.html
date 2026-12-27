@@ -1,0 +1,100 @@
+<main class="cultura">
+
+  <!-- HERO -->
+  <section class="cultura__hero">
+    <div class="cultura__container">
+      <p class="cultura__eyebrow">Nossa cultura</p>
+      <h1 class="cultura__hero-titulo">Trabalhar com propósito, junto de pessoas que importam</h1>
+      <p class="cultura__hero-texto">
+        Somos movidos por valores que orientam cada decisão, cada atendimento e cada relação
+        dentro da nossa equipe.
+      </p>
+      <a routerLink="/vagas" class="cultura__btn cultura__btn--claro">Ver vagas abertas</a>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="cultura__secao">
+    <div class="cultura__container">
+      <h2 class="cultura__titulo">No que acreditamos</h2>
+      <p class="cultura__subtitulo">
+        Estes princípios são a base do nosso dia a dia e do jeito como recebemos cada novo colaborador.
+      </p>
+
+      <div class="cultura__grade">
+        @for (valor of valores; track valor.titulo) {
+          <article class="cultura__card">
+            <span class="cultura__icone">
+              <i class="ti" [class]="valor.icone" aria-hidden="true"></i>
+            </span>
+            <h3>{{ valor.titulo }}</h3>
+            <p>{{ valor.descricao }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO: texto + imagem -->
+  <section class="cultura__secao cultura__secao--suave">
+    <div class="cultura__container cultura__missao">
+      <div class="cultura__missao-texto">
+        <h2 class="cultura__titulo cultura__titulo--esquerda">Nossa missão</h2>
+        <p>
+          Existimos para servir com excelência e deixar um impacto positivo na vida das pessoas e
+          das comunidades onde atuamos.
+        </p>
+        <p>
+          Para isso, cuidamos de quem faz a empresa acontecer: oferecemos um ambiente seguro,
+          respeitoso e com espaço para cada pessoa crescer.
+        </p>
+      </div>
+
+      <!-- Troque o bloco abaixo por: <img src="assets/missao.jpg" alt="Descrição da imagem" /> -->
+      <div class="cultura__imagem" role="img" aria-label="Espaço reservado para imagem da equipe"></div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="cultura__secao">
+    <div class="cultura__container">
+      <div class="cultura__numeros">
+        @for (numero of numeros; track numero.rotulo) {
+          <div class="cultura__numero">
+            <strong>{{ numero.valor }}</strong>
+            <span>{{ numero.rotulo }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="cultura__secao cultura__secao--suave">
+    <div class="cultura__container">
+      <h2 class="cultura__titulo">Quem vive a nossa cultura</h2>
+
+      <div class="cultura__grade cultura__grade--depoimentos">
+        @for (dep of depoimentos; track $index) {
+          <figure class="cultura__depoimento">
+            <blockquote>{{ dep.texto }}</blockquote>
+            <figcaption>
+              <strong>{{ dep.nome }}</strong>
+              <span>{{ dep.cargo }}</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="cultura__cta">
+    <div class="cultura__container">
+      <h2>Faça parte da nossa equipe</h2>
+      <p>Conheça as oportunidades abertas e candidate-se hoje mesmo.</p>
+      <a routerLink="/vagas" class="cultura__btn cultura__btn--claro">Ver vagas</a>
+    </div>
+  </section>
+
+</main>

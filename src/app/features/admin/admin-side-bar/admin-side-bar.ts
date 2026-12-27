@@ -20,9 +20,10 @@ export class AdminSideBar {
   sidebarService = inject(Sidebar);
 
   readonly items: SidebarItem[] = [
-    { icon: 'ti-layout-dashboard', label: 'Dashboard', route: '/dashboard' },
+    { icon: 'ti-layout-dashboard', label: 'Dashboard', route: 'admin/dashboard' },
     { icon: 'ti-briefcase', label: 'Vagas', route: 'admin/vagas' },
     { icon: 'ti-building', label: 'Empregadores', route: 'admin/empregadores' },
     { icon: 'ti-users', label: 'Candidatos', route: 'admin/candidatos' },
+    { icon: 'ti-book', label: 'Notícias de Cursos', route: 'admin/noticias-de-cursos' },
   ];
 }

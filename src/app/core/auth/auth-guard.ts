@@ -10,10 +10,19 @@ export const authGuard: CanActivateFn = () => {
   return auth.isLoggedIn() && auth.isUser() ? true : router.parseUrl('/');
 };
 
-// Só administrador
+// Administrador ou webmaster (telas de admin)
 export const adminGuard: CanActivateFn = () => {
   const auth = inject(Auth);
   const router = inject(Router);
 
   return auth.isLoggedIn() && auth.isAdmin() ? true : router.parseUrl('/');
 };
+
+// Só webmaster
+export const webmasterGuard: CanActivateFn = () => {
+  const auth = inject(Auth);
+  const router = inject(Router);
+
+  return auth.isLoggedIn() && auth.isWebmaster() ? true : router.parseUrl('/');
+};
+

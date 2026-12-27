@@ -1,0 +1,240 @@
+// Troque as cores aqui pelas do projeto.
+.cultura {
+  --cor-primaria: #1f4e79;
+  --cor-primaria-escura: #153a5b;
+  --cor-destaque: #c9a227;
+  --cor-texto: #2b2b2b;
+  --cor-texto-suave: #5f6b76;
+  --cor-fundo-suave: #f4f6f9;
+  --raio: 12px;
+
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+.cultura__container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+// HERO
+.cultura__hero {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+  color: #fff;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.cultura__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--cor-destaque);
+  margin: 0 0 0.75rem;
+}
+
+.cultura__hero-titulo {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  margin: 0 auto 1rem;
+  max-width: 760px;
+}
+
+.cultura__hero-texto {
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  opacity: 0.92;
+}
+
+// SEÇÕES
+.cultura__secao {
+  padding: 3.5rem 0;
+
+  &--suave {
+    background: var(--cor-fundo-suave);
+  }
+}
+
+.cultura__titulo {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 0.75rem;
+  color: var(--cor-primaria);
+
+  &--esquerda {
+    text-align: left;
+  }
+}
+
+.cultura__subtitulo {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  color: var(--cor-texto-suave);
+}
+
+// GRADES
+.cultura__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.cultura__card {
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: var(--raio);
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.15rem;
+    color: var(--cor-primaria);
+  }
+
+  p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+  }
+}
+
+.cultura__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(31, 78, 121, 0.1);
+  color: var(--cor-primaria);
+  font-size: 1.5rem;
+}
+
+// MISSÃO
+.cultura__missao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  p {
+    color: var(--cor-texto-suave);
+    margin: 0 0 1rem;
+  }
+}
+
+.cultura__imagem {
+  min-height: 260px;
+  border-radius: var(--raio);
+  background: linear-gradient(135deg, #cfd9e6, #e8edf3);
+  object-fit: cover;
+  width: 100%;
+}
+
+// NÚMEROS
+.cultura__numeros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.cultura__numero {
+  strong {
+    display: block;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    color: var(--cor-primaria);
+  }
+
+  span {
+    color: var(--cor-texto-suave);
+  }
+}
+
+// DEPOIMENTOS
+.cultura__grade--depoimentos {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.cultura__depoimento {
+  margin: 0;
+  background: #fff;
+  border-radius: var(--raio);
+  padding: 1.75rem 1.5rem;
+  border-left: 4px solid var(--cor-destaque);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  blockquote {
+    margin: 0 0 1.25rem;
+    font-style: italic;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+
+    span {
+      color: var(--cor-texto-suave);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// CHAMADA FINAL
+.cultura__cta {
+  background: var(--cor-primaria);
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 0;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    opacity: 0.92;
+  }
+}
+
+// BOTÃO
+.cultura__btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &--claro {
+    background: #fff;
+    color: var(--cor-primaria);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+}
+
+// DESKTOP
+@media (min-width: 768px) {
+  .cultura__missao {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .cultura__numeros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cultura__hero {
+    padding: 6rem 0;
+  }
+}

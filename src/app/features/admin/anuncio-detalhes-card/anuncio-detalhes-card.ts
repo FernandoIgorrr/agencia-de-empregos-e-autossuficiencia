@@ -165,7 +165,7 @@ function textoBuscavel(c: CandidaturaParaListarDTO): string {
     somenteDigitos(c.candidato.cpf),
     somenteDigitos(c.candidato.telefone),
     c.candidato.cidade,
-    c.candidato.areaDeInteresse,
+    c.candidato.areasDeInteresse.join(', '),
   ].join(' ');
 }
 

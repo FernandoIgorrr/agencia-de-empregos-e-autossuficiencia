@@ -5,5 +5,5 @@ export interface CandidatoCadastroDTO {
     senha: string;
     telefone: string;
     cidadeId: number;
-    areaDeInteresseId: number;
+    areasDeInteresseIds: number[];
 }

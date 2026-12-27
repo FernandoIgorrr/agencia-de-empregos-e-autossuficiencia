@@ -1,6 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { DadosService } from '../../../core/services/dados.service';
 import { CandidatoService } from '../../../core/services/candidato.service';
@@ -20,6 +27,8 @@ interface Opcao {
   nome: string;
 }
 
+const MAX_AREAS = 10;
+
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-conta',
@@ -27,11 +36,12 @@ interface Opcao {
   templateUrl: './conta.html',
 })
 export class Conta implements OnInit {
-  private fb = inject(FormBuilder);
-  private candidatoService = inject(CandidatoService);
-  private usuarioService = inject(UsuarioService);
-  private dadosService = inject(DadosService);
-  private toast = inject(ToastService);
+  private readonly fb = inject(FormBuilder);
+  private readonly candidatoService = inject(CandidatoService);
+  private readonly usuarioService = inject(UsuarioService);
+  private readonly dadosService = inject(DadosService);
+  private readonly toast = inject(ToastService);
+  readonly maxAreas = MAX_AREAS;
 
   carregando = signal(true);
   erroAoCarregar = signal(false);
@@ -53,7 +63,7 @@ export class Conta implements OnInit {
     email: [{ value: '', disabled: true }], // é o login: só leitura
     telefone: ['', [Validators.required, telefoneValido]],
     cidade: [null, [Validators.required]],
-    areaDeInteresse: [null, [Validators.required]],
+    areasDeInteresse: [[] as number[], [Validators.required, Validators.maxLength(this.maxAreas)]],
   });
 
   // ---------- Alterar senha ----------
@@ -63,7 +73,7 @@ export class Conta implements OnInit {
       novaSenha: ['', [Validators.required, Validators.minLength(8)]],
       confirmarSenha: ['', [Validators.required]],
     },
-    { validators: [senhasConferem, novaDiferenteDaAtual] }
+    { validators: [senhasConferem, novaDiferenteDaAtual] },
   );
 
   // atalhos para o template
@@ -73,6 +83,33 @@ export class Conta implements OnInit {
 
   get s() {
     return this.senhaForm.controls;
+  }
+
+  get areasSelecionadas(): number[] {
+    return this.d['areasDeInteresse'].value ?? [];
+  }
+
+  get limiteDeAreasAtingido(): boolean {
+    return this.areasSelecionadas.length >= MAX_AREAS;
+  }
+
+  areaSelecionada(id: number): boolean {
+    return this.areasSelecionadas.includes(id);
+  }
+
+  alternarArea(id: number): void {
+    const controle = this.d['areasDeInteresse'];
+    const atuais = this.areasSelecionadas;
+
+    if (atuais.includes(id)) {
+      controle.setValue(atuais.filter((a) => a !== id));
+    } else if (atuais.length < MAX_AREAS) {
+      controle.setValue([...atuais, id]);
+    }
+
+    // marca como alterado para o botão "Salvar alterações" habilitar
+    controle.markAsTouched();
+    controle.markAsDirty();
   }
 
   ngOnInit(): void {
@@ -101,7 +138,7 @@ export class Conta implements OnInit {
           email: candidato.email,
           telefone: formatarTelefone(candidato.telefone ?? ''),
           cidade: this.idPorNome(cidades, candidato.cidade),
-          areaDeInteresse: this.idPorNome(areas, candidato.areaDeInteresse),
+          areasDeInteresse: this.idsPorNomes(areas, candidato.areasDeInteresse ?? []),
         });
 
         this.carregando.set(false);
@@ -113,8 +150,15 @@ export class Conta implements OnInit {
     });
   }
 
-  private idPorNome<T extends { id: unknown; nome: string }>(lista: T[], nome: string): T['id'] | null {
+  private idPorNome<T extends { id: unknown; nome: string }>(
+    lista: T[],
+    nome: string,
+  ): T['id'] | null {
     return lista.find((item) => item.nome === nome)?.id ?? null;
+  }
+
+  private idsPorNomes(lista: Opcao[], nomes: string[]): number[] {
+    return lista.filter((item) => nomes.includes(item.nome)).map((item) => item.id);
   }
 
   aoDigitarCpf(event: Event): void {
@@ -144,7 +188,7 @@ export class Conta implements OnInit {
       cpf: somenteDigitos(valores.cpf),
       telefone: somenteDigitos(valores.telefone),
       cidadeId: Number(valores.cidade),
-      areaDeInteresseId: Number(valores.areaDeInteresse),
+      areasDeInteresseIds: (valores.areasDeInteresse as number[]).map(Number),
     };
 
     this.salvandoDados.set(true);
@@ -159,7 +203,7 @@ export class Conta implements OnInit {
         this.toast.erro(
           erro.status === 409
             ? 'Este CPF já está cadastrado.'
-            : 'Não foi possível atualizar seus dados.'
+            : 'Não foi possível atualizar seus dados.',
         );
       },
     });
@@ -181,7 +225,7 @@ export class Conta implements OnInit {
         this.toast.erro(
           erro.status === 429
             ? 'Muitas tentativas. Aguarde alguns minutos e tente novamente.'
-            : 'Não foi possível enviar o link. Tente novamente.'
+            : 'Não foi possível enviar o link. Tente novamente.',
         );
       },
     });
@@ -207,7 +251,7 @@ export class Conta implements OnInit {
         this.toast.erro(
           erro.status === 400
             ? 'A senha atual está incorreta.'
-            : 'Não foi possível alterar a senha.'
+            : 'Não foi possível alterar a senha.',
         );
       },
     });

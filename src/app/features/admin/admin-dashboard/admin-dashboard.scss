@@ -1,0 +1,371 @@
+// o padding e a borda ficam dentro da largura
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.painel-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+
+  &__mensagem {
+    padding: 48px 0;
+    text-align: center;
+    color: #8a949b;
+
+    &--erro {
+      color: #c62828;
+    }
+  }
+
+  &__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.7rem;
+      color: #1d2327;
+    }
+
+    p {
+      margin: 0;
+      color: #5f6b73;
+    }
+  }
+
+  &__atalhos {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+  }
+}
+
+// ---------- Números ----------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e3f1f7;
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+
+    &--neutro {
+      background: #eceff1;
+      color: #6b767d;
+    }
+
+    &--verde {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+  }
+
+  &__valor {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1d2327;
+  }
+
+  &__rotulo {
+    font-size: 0.85rem;
+    color: #5f6b73;
+  }
+}
+
+// article.stat não é link: sem efeito de hover
+article.stat:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transform: none;
+}
+
+// ---------- Painéis ----------
+.paineis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  // ocupa duas colunas quando couber
+  &--larga {
+    grid-column: span 2;
+
+    @media (max-width: 800px) {
+      grid-column: auto;
+    }
+  }
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1d2327;
+
+    i {
+      color: var(--cor-primaria);
+    }
+  }
+
+  &__ajuda {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #8a949b;
+  }
+
+  &__vazio {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #8a949b;
+  }
+
+  &__ver-mais {
+    align-self: flex-start;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+}
+
+.contador {
+  min-width: 26px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #e3f1f7;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--cor-primaria);
+}
+
+// ---------- Linha de vaga (leva aos detalhes) ----------
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f4f7f9;
+  }
+
+  &__texto {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__titulo {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1d2327;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__sub {
+    display: block;
+    font-size: 0.8rem;
+    color: #8a949b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__detalhe {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5f6b73;
+  }
+
+  i {
+    flex-shrink: 0;
+    color: #b0b7bd;
+  }
+}
+
+// lista simples (empresas sem vaga)
+.simples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #333;
+  }
+
+  i {
+    color: var(--cor-primaria);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #2e7d32;
+
+  &--alerta {
+    background: #fdecea;
+    color: #c62828;
+  }
+}
+
+// ---------- Barras ----------
+.legenda {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: #5f6b73;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__cor {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &--vagas {
+      background: var(--cor-primaria);
+    }
+
+    &--candidatos {
+      background: #e59f1d;
+    }
+  }
+}
+
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__rotulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    color: #333;
+  }
+
+  &__numeros {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    color: #8a949b;
+  }
+
+  &__trilho {
+    height: 8px;
+    margin-bottom: 4px;
+    border-radius: 999px;
+    background: #eef0f2;
+    overflow: hidden;
+  }
+
+  &__preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+
+    &--vagas {
+      background: var(--cor-primaria);
+    }
+
+    &--candidatos {
+      background: #e59f1d;
+    }
+  }
+}

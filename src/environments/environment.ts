@@ -1,5 +1,5 @@
 // src/environments/environment.ts
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8081' // Endereço oficial na nuvem
+  apiUrl: 'http://localhost:8080' // Endereço oficial na nuvem
 };

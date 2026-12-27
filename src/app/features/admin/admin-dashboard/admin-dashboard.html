@@ -1,1 +1,258 @@
-<p>admin-dashboard works!</p>
+<section class="painel-admin">
+
+  @if (carregando()) {
+    <p class="painel-admin__mensagem">Carregando o painel...</p>
+  } @else if (erro()) {
+    <div class="painel-admin__mensagem painel-admin__mensagem--erro">
+      <p>Não foi possível carregar o painel.</p>
+      <button type="button" class="btn" (click)="carregar()">Tentar novamente</button>
+    </div>
+  } @else {
+
+    <!-- ================= Topo ================= -->
+    <header class="painel-admin__topo">
+      <div>
+        <h1>{{ saudacao }}!</h1>
+        <p>Veja o resumo da plataforma e o que merece atenção hoje.</p>
+      </div>
+
+      <nav class="painel-admin__atalhos" aria-label="Atalhos">
+        <a routerLink="/admin/vagas" class="btn btn-primary">
+          <i class="ti ti-briefcase" aria-hidden="true"></i> Gerenciar vagas
+        </a>
+        <a routerLink="/admin/empregadores" class="btn">
+          <i class="ti ti-building" aria-hidden="true"></i> Empresas
+        </a>
+        <a routerLink="/admin/candidatos" class="btn">
+          <i class="ti ti-users" aria-hidden="true"></i> Candidatos
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================= Números ================= -->
+    <div class="stats">
+      <a class="stat" routerLink="/admin/vagas">
+        <div class="stat__icone"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+        <div>
+          <span class="stat__valor">{{ totalAtivas() }}</span>
+          <span class="stat__rotulo">vagas ativas</span>
+        </div>
+      </a>
+
+      <a class="stat" routerLink="/admin/vagas">
+        <div class="stat__icone stat__icone--neutro"><i class="ti ti-eye-off" aria-hidden="true"></i></div>
+        <div>
+          <span class="stat__valor">{{ totalInativas() }}</span>
+          <span class="stat__rotulo">vagas inativas</span>
+        </div>
+      </a>
+
+      <a class="stat" routerLink="/admin/empregadores">
+        <div class="stat__icone"><i class="ti ti-building" aria-hidden="true"></i></div>
+        <div>
+          <span class="stat__valor">{{ totalEmpresas() }}</span>
+          <span class="stat__rotulo">{{ plural(totalEmpresas(), 'empresa', 'empresas') }}</span>
+        </div>
+      </a>
+
+      <a class="stat" routerLink="/admin/candidatos">
+        <div class="stat__icone"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <div>
+          <span class="stat__valor">{{ totalCandidatos() }}</span>
+          <span class="stat__rotulo">{{ plural(totalCandidatos(), 'candidato', 'candidatos') }}</span>
+        </div>
+      </a>
+
+      @if (resumo(); as r) {
+        <article class="stat">
+          <div class="stat__icone stat__icone--verde"><i class="ti ti-send" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ r.total }}</span>
+            <span class="stat__rotulo">{{ plural(r.total, 'candidatura', 'candidaturas') }}</span>
+          </div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__icone stat__icone--verde"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+          <div>
+            <span class="stat__valor">{{ r.ultimosSeteDias }}</span>
+            <span class="stat__rotulo">nos últimos 7 dias</span>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Linha de vaga reaproveitada nas listas: leva para a página de detalhes -->
+    <ng-template #linhaDeVaga let-vaga let-detalhe="detalhe">
+      <a class="linha" [routerLink]="['/admin/vagas', vaga.id]">
+        <div class="linha__texto">
+          <span class="linha__titulo">{{ vaga.titulo }}</span>
+          <span class="linha__sub">{{ vaga.empregador }} · {{ vaga.cidade }}</span>
+        </div>
+        <span class="linha__detalhe">{{ detalhe }}</span>
+        <i class="ti ti-chevron-right" aria-hidden="true"></i>
+      </a>
+    </ng-template>
+
+    <!-- ================= Atenção e vagas ================= -->
+    <div class="paineis">
+
+      @if (resumo()) {
+        <section class="painel">
+          <h2 class="painel__titulo">
+            <i class="ti ti-alert-circle" aria-hidden="true"></i> Vagas sem candidaturas
+            <span class="contador">{{ semCandidaturas().length }}</span>
+          </h2>
+
+          @for (vaga of semCandidaturasTopo(); track vaga.id) {
+            <ng-container
+              *ngTemplateOutlet="linhaDeVaga; context: { $implicit: vaga, detalhe: 'há ' + diasAberta(vaga) + ' d' }"
+            />
+          } @empty {
+            <p class="painel__vazio">Todas as vagas abertas já receberam candidaturas.</p>
+          }
+        </section>
+      }
+
+      <section class="painel">
+        <h2 class="painel__titulo">
+          <i class="ti ti-hourglass" aria-hidden="true"></i> Abertas há mais de 30 dias
+          <span class="contador">{{ abertasHaMuitoTempo().length }}</span>
+        </h2>
+
+        @for (vaga of abertasHaMuitoTempoTopo(); track vaga.id) {
+          <ng-container
+            *ngTemplateOutlet="linhaDeVaga; context: { $implicit: vaga, detalhe: diasAberta(vaga) + ' dias' }"
+          />
+        } @empty {
+          <p class="painel__vazio">Nenhuma vaga está aberta há mais de 30 dias.</p>
+        }
+      </section>
+
+      @if (resumo()) {
+        <section class="painel">
+          <h2 class="painel__titulo">
+            <i class="ti ti-trophy" aria-hidden="true"></i> Vagas com mais candidaturas
+          </h2>
+
+          @for (item of vagasComMaisCandidaturas(); track item.vaga.id) {
+            <ng-container
+              *ngTemplateOutlet="linhaDeVaga; context: { $implicit: item.vaga, detalhe: item.total + ' ' + plural(item.total, 'candidatura', 'candidaturas') }"
+            />
+          } @empty {
+            <p class="painel__vazio">Ainda não há candidaturas.</p>
+          }
+        </section>
+      }
+
+      <section class="painel">
+        <h2 class="painel__titulo">
+          <i class="ti ti-clock" aria-hidden="true"></i> Vagas recentes
+        </h2>
+
+        @for (vaga of recentes(); track vaga.id) {
+          <ng-container
+            *ngTemplateOutlet="linhaDeVaga; context: { $implicit: vaga, detalhe: (vaga.publicadoEm | date: 'dd/MM/yyyy') }"
+          />
+        } @empty {
+          <p class="painel__vazio">Nenhuma vaga cadastrada ainda.</p>
+        }
+      </section>
+
+    </div>
+
+    <!-- ================= Áreas e empresas ================= -->
+    <div class="paineis">
+
+      @if (totalCandidatos() > 0) {
+        <section class="painel painel--larga">
+          <h2 class="painel__titulo">
+            <i class="ti ti-scale" aria-hidden="true"></i> Oferta e demanda por área
+          </h2>
+          <p class="painel__ajuda">
+            Candidatos interessados em cada área comparados com as vagas abertas. Áreas com muitos
+            candidatos e poucas vagas são boas para procurar empresas.
+          </p>
+
+          <div class="legenda">
+            <span><i class="legenda__cor legenda__cor--vagas"></i> Vagas abertas</span>
+            <span><i class="legenda__cor legenda__cor--candidatos"></i> Candidatos</span>
+          </div>
+
+          <ul class="barras">
+            @for (area of ofertaEDemanda(); track area.nome) {
+              <li>
+                <div class="barras__rotulo">
+                  <span>
+                    {{ area.nome }}
+                    @if (area.semVagas) {
+                      <span class="chip chip--alerta">Sem vagas</span>
+                    }
+                  </span>
+                  <span class="barras__numeros">
+                    {{ area.vagas }} {{ plural(area.vagas, 'vaga', 'vagas') }} ·
+                    {{ area.candidatos }} {{ plural(area.candidatos, 'candidato', 'candidatos') }}
+                  </span>
+                </div>
+                <div class="barras__trilho">
+                  <div class="barras__preenchimento barras__preenchimento--vagas" [style.width.%]="area.percentualDeVagas"></div>
+                </div>
+                <div class="barras__trilho">
+                  <div class="barras__preenchimento barras__preenchimento--candidatos" [style.width.%]="area.percentualDeCandidatos"></div>
+                </div>
+              </li>
+            } @empty {
+              <li class="painel__vazio">Sem dados ainda.</li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="painel">
+        <h2 class="painel__titulo">
+          <i class="ti ti-building" aria-hidden="true"></i> Empresas com mais vagas abertas
+        </h2>
+
+        <ul class="barras">
+          @for (empresa of empresasComMaisVagas(); track empresa.nome) {
+            <li>
+              <div class="barras__rotulo">
+                <span>{{ empresa.nome }}</span>
+                <strong>{{ empresa.total }}</strong>
+              </div>
+              <div class="barras__trilho">
+                <div class="barras__preenchimento barras__preenchimento--vagas" [style.width.%]="empresa.percentual"></div>
+              </div>
+            </li>
+          } @empty {
+            <li class="painel__vazio">Nenhuma empresa com vaga aberta.</li>
+          }
+        </ul>
+      </section>
+
+      <section class="painel">
+        <h2 class="painel__titulo">
+          <i class="ti ti-phone-call" aria-hidden="true"></i> Empresas sem vaga ativa
+          <span class="contador">{{ empresasSemVaga().length }}</span>
+        </h2>
+        <p class="painel__ajuda">Empresas cadastradas que hoje não têm nenhuma vaga aberta. Vale um contato.</p>
+
+        <ul class="simples">
+          @for (empresa of empresasSemVagaTopo(); track empresa.id) {
+            <li><i class="ti ti-building-store" aria-hidden="true"></i> {{ empresa.nome }}</li>
+          } @empty {
+            <li class="painel__vazio">Todas as empresas têm vagas abertas.</li>
+          }
+        </ul>
+
+        @if (empresasSemVaga().length > empresasSemVagaTopo().length) {
+          <a routerLink="/admin/empresas" class="painel__ver-mais">
+            Ver todas as {{ empresasSemVaga().length }}
+          </a>
+        }
+      </section>
+
+    </div>
+
+  }
+</section>

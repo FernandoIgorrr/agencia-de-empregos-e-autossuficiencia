@@ -1,0 +1,226 @@
+// Troque as cores aqui pelas do projeto (mesmas da página de cultura).
+.beneficios {
+  --cor-primaria: #1f4e79;
+  --cor-primaria-escura: #153a5b;
+  --cor-destaque: #c9a227;
+  --cor-texto: #2b2b2b;
+  --cor-texto-suave: #5f6b76;
+  --cor-fundo-suave: #f4f6f9;
+  --raio: 12px;
+
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+.beneficios__container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+
+  &--estreito {
+    max-width: 760px;
+  }
+}
+
+// HERO
+.beneficios__hero {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+  color: #fff;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.beneficios__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--cor-destaque);
+  margin: 0 0 0.75rem;
+}
+
+.beneficios__hero-titulo {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  margin: 0 auto 1rem;
+  max-width: 760px;
+}
+
+.beneficios__hero-texto {
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  opacity: 0.92;
+}
+
+// SEÇÕES
+.beneficios__secao {
+  padding: 3.5rem 0;
+
+  &--suave {
+    background: var(--cor-fundo-suave);
+  }
+}
+
+.beneficios__titulo {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 1.5rem;
+  color: var(--cor-primaria);
+}
+
+// ABAS
+.beneficios__abas {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto; // no celular, as abas rolam na horizontal
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  scrollbar-width: thin;
+}
+
+.beneficios__aba {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #d5dce4;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--cor-primaria);
+  }
+
+  &--ativa {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: #fff;
+  }
+}
+
+.beneficios__intro {
+  color: var(--cor-texto-suave);
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+// CARDS
+.beneficios__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.beneficios__card {
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: var(--raio);
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.15rem;
+    color: var(--cor-primaria);
+  }
+
+  p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+  }
+}
+
+.beneficios__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(31, 78, 121, 0.1);
+  color: var(--cor-primaria);
+  font-size: 1.5rem;
+}
+
+// FAQ
+.beneficios__faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.beneficios__faq-item {
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: var(--raio);
+  padding: 1rem 1.25rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    color: var(--cor-texto-suave);
+  }
+}
+
+// CHAMADA FINAL
+.beneficios__cta {
+  background: var(--cor-primaria);
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 0;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    opacity: 0.92;
+  }
+}
+
+// BOTÃO
+.beneficios__btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &--claro {
+    background: #fff;
+    color: var(--cor-primaria);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+}
+
+// DESKTOP
+@media (min-width: 768px) {
+  .beneficios__hero {
+    padding: 6rem 0;
+  }
+
+  .beneficios__abas {
+    justify-content: center;
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+}

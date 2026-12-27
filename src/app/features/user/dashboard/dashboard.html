@@ -15,7 +15,7 @@
         <div>
           <h1>{{ saudacao }}, {{ primeiroNome() }}!</h1>
           <p>
-            Veja as vagas abertas em <strong>{{ c.areaDeInteresse }}</strong> e acompanhe as suas candidaturas.
+            Veja as vagas abertas em <strong>{{ c.areasDeInteresse }}</strong> e acompanhe as suas candidaturas.
           </p>
         </div>
 
@@ -94,7 +94,7 @@
           } @empty {
             <div class="vazio">
               <i class="ti ti-mood-empty" aria-hidden="true"></i>
-              <p>Ainda não há vagas abertas em {{ c.areaDeInteresse }}.</p>
+              <p>Ainda não há vagas abertas em {{ c.areasDeInteresse }}.</p>
               <a routerLink="/vagas">Ver as vagas de outras áreas</a>
             </div>
           }

@@ -5,6 +5,7 @@ import { AnuncioDeVagas } from '../models/anuncio-de-vagas.model';
 
 import { environment } from '../../../environments/environment'; // Ajuste conforme seu projeto
 import { CandidaturaParaListarDTO } from '../dto/candidatura-para-listar-dto';
+import { ResumoDeCandidaturas } from '../dto/resumo-de-candidaturas-dto';
 
 @Injectable({
   providedIn: 'root',
@@ -29,7 +30,9 @@ export class CandidaturaRepository {
   }
 
   listarPorAnuncio(anuncioId: AnuncioDeVagas['id']): Observable<CandidaturaParaListarDTO[]> {
-    return this.http.get<CandidaturaParaListarDTO[]>(`${this.apiUrl}/listar-por-anuncio/${anuncioId}`);
+    return this.http.get<CandidaturaParaListarDTO[]>(
+      `${this.apiUrl}/listar-por-anuncio/${anuncioId}`,
+    );
   }
 
   cancelar(anuncioId: AnuncioDeVagas['id']): Observable<void> {
@@ -37,10 +40,16 @@ export class CandidaturaRepository {
   }
 
   baixarCurriculo(candidaturaId: number): Observable<Blob> {
-  return this.http.get(`${this.apiUrl}/${candidaturaId}/curriculo`, { responseType: 'blob' });
-}
+    return this.http.get(`${this.apiUrl}/${candidaturaId}/curriculo`, { responseType: 'blob' });
+  }
 
-baixarTodosOsCurriculos(anuncioId: AnuncioDeVagas['id']): Observable<Blob> {
-  return this.http.get(`${this.apiUrl}/listar-por-anuncio/${anuncioId}/curriculos/zip`, { responseType: 'blob' });
-}
+  baixarTodosOsCurriculos(anuncioId: AnuncioDeVagas['id']): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/listar-por-anuncio/${anuncioId}/curriculos/zip`, {
+      responseType: 'blob',
+    });
+  }
+
+  resumo(): Observable<ResumoDeCandidaturas> {
+    return this.http.get<ResumoDeCandidaturas>(`${this.apiUrl}/resumo`);
+  }
 }

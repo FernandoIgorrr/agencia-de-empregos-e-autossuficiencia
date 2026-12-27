@@ -1,0 +1,182 @@
+<main class="cursos">
+
+  <!-- CABEÇALHO -->
+  <section class="cursos__hero">
+    <div class="cursos__container">
+      <h1 class="cursos__titulo">Cursos e oportunidades de formação</h1>
+      <p class="cursos__subtitulo">
+        Fique por dentro dos cursos técnicos e profissionalizantes abertos na sua região.
+        As inscrições são feitas diretamente no site de cada instituição.
+      </p>
+    </div>
+  </section>
+
+  <div class="cursos__container">
+
+    <!-- FILTROS -->
+    <form class="cursos__filtros" (submit)="$event.preventDefault(); pesquisar()">
+      <div class="cursos__campo cursos__campo--grande">
+        <label for="busca">Buscar</label>
+        <input
+          id="busca"
+          type="search"
+          placeholder="Título do curso"
+          [value]="busca()"
+          (input)="busca.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="cursos__campo">
+        <label for="area">Área</label>
+        <input
+          id="area"
+          type="text"
+          placeholder="Ex.: Tecnologia"
+          [value]="area()"
+          (input)="area.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="cursos__campo">
+        <label for="cidade">Cidade</label>
+        <input
+          id="cidade"
+          type="text"
+          placeholder="Ex.: Natal"
+          [value]="cidade()"
+          (input)="cidade.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="cursos__botoes">
+        <button type="submit" class="cursos__btn cursos__btn--primario">Filtrar</button>
+        @if (temFiltro()) {
+          <button type="button" class="cursos__btn cursos__btn--neutro" (click)="limparFiltros()">
+            Limpar
+          </button>
+        }
+      </div>
+    </form>
+
+    <!-- ESTADOS -->
+    @if (carregando()) {
+      <p class="cursos__aviso">Carregando cursos...</p>
+    } @else if (erro()) {
+      <div class="cursos__aviso cursos__aviso--erro">
+        <p>Não foi possível carregar os cursos.</p>
+        <button type="button" class="cursos__btn cursos__btn--primario" (click)="carregar()">
+          Tentar novamente
+        </button>
+      </div>
+    } @else {
+
+      <p class="cursos__total">
+        {{ totalDeCursos() }} {{ totalDeCursos() === 1 ? 'curso encontrado' : 'cursos encontrados' }}
+      </p>
+
+      <!-- LISTA -->
+      <div class="cursos__grade">
+        @for (curso of cursos(); track curso.id) {
+          <article class="curso" [class.curso--encerrado]="encerrado(curso)">
+
+            @if (curso.imagemUrl) {
+              <img class="curso__imagem" [src]="curso.imagemUrl" [alt]="curso.titulo" loading="lazy" />
+            }
+
+            <div class="curso__corpo">
+              <div class="curso__etiquetas">
+                <span class="curso__etiqueta">{{ curso.area }}</span>
+                <span class="curso__etiqueta curso__etiqueta--suave">
+                  {{ modalidades[curso.modalidade] }}
+                </span>
+                @if (encerrado(curso)) {
+                  <span class="curso__etiqueta curso__etiqueta--alerta">Inscrições encerradas</span>
+                }
+              </div>
+
+              <h2 class="curso__titulo">{{ curso.titulo }}</h2>
+              <p class="curso__instituicao">
+                <i class="ti ti-building" aria-hidden="true"></i>
+                {{ curso.instituicao }}
+                @if (curso.cidade) {
+                  · {{ curso.cidade }}
+                }
+              </p>
+
+              <p class="curso__resumo">{{ curso.resumo }}</p>
+
+              @if (expandidoId() === curso.id) {
+                <p class="curso__conteudo">{{ curso.conteudo }}</p>
+              }
+
+              @if (curso.dataLimite) {
+                <p class="curso__data">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  Inscrições até {{ curso.dataLimite | date: 'dd/MM/yyyy' }}
+                </p>
+              }
+
+              <div class="curso__acoes">
+                <button
+                  type="button"
+                  class="cursos__btn cursos__btn--neutro"
+                  [attr.aria-expanded]="expandidoId() === curso.id"
+                  (click)="alternarExpandido(curso.id)"
+                >
+                  {{ expandidoId() === curso.id ? 'Ler menos' : 'Ler mais' }}
+                </button>
+
+                <a
+                  class="cursos__btn cursos__btn--primario"
+                  [href]="curso.linkInscricao"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ir para a inscrição
+                  <i class="ti ti-external-link" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <p class="cursos__aviso">Nenhum curso encontrado.</p>
+        }
+      </div>
+
+      <!-- PAGINAÇÃO -->
+      @if (totalDePaginas() > 1) {
+        <nav class="cursos__paginacao" aria-label="Paginação">
+          <button
+            type="button"
+            class="cursos__pagina"
+            [disabled]="pagina()?.first"
+            (click)="irParaPagina(numeroDaPagina() - 1)"
+          >
+            Anterior
+          </button>
+
+          @for (n of paginas(); track n) {
+            <button
+              type="button"
+              class="cursos__pagina"
+              [class.cursos__pagina--ativa]="n === numeroDaPagina()"
+              [attr.aria-current]="n === numeroDaPagina() ? 'page' : null"
+              (click)="irParaPagina(n)"
+            >
+              {{ n + 1 }}
+            </button>
+          }
+
+          <button
+            type="button"
+            class="cursos__pagina"
+            [disabled]="pagina()?.last"
+            (click)="irParaPagina(numeroDaPagina() + 1)"
+          >
+            Próxima
+          </button>
+        </nav>
+      }
+    }
+  </div>
+</main>

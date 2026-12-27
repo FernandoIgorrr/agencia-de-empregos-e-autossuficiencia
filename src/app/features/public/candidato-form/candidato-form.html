@@ -154,7 +154,7 @@
             </div>
 
             <!-- Área de interesse -->
-            <div class="form-group">
+          <!--   <div class="form-group">
               <label for="areaDeInteresse">Área de interesse *</label>
               <select id="areaDeInteresse" formControlName="areaDeInteresse" class="form-control">
                 <option [ngValue]="null" disabled>Selecione a área</option>
@@ -165,7 +165,35 @@
               @if (f['areaDeInteresse'].invalid && f['areaDeInteresse'].touched) {
                 <small class="error-text">Selecione uma área de interesse.</small>
               }
+            </div> -->
+          </div>
+                    <!-- Áreas de interesse (de 1 a 10) -->
+          <div class="form-group">
+            <span class="rotulo" id="areas-rotulo">Áreas de interesse * (escolha de 1 a {{ maxAreas }})</span>
+
+            <div class="chips" role="group" aria-labelledby="areas-rotulo">
+              @for (area of areas$ | async; track area.id) {
+                <label
+                  class="chip"
+                  [class.chip--selecionado]="areaSelecionada(area.id)"
+                  [class.chip--desabilitado]="!areaSelecionada(area.id) && limiteDeAreasAtingido"
+                >
+                  <input
+                    type="checkbox"
+                    [checked]="areaSelecionada(area.id)"
+                    [disabled]="!areaSelecionada(area.id) && limiteDeAreasAtingido"
+                    (change)="alternarArea(area.id)"
+                  />
+                  {{ area.nome }}
+                </label>
+              }
             </div>
+
+            <small class="dica">{{ areasSelecionadas.length }} de {{ maxAreas }} selecionadas</small>
+
+            @if (f['areasDeInteresse'].invalid && f['areasDeInteresse'].touched) {
+              <small class="error-text">Selecione ao menos uma área de interesse.</small>
+            }
           </div>
         </div>
 

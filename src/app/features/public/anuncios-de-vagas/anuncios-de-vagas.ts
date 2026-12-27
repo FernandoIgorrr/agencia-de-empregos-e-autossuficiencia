@@ -215,7 +215,7 @@ export class AnunciosDeVagas implements OnInit {
           return;
         }
 
-        this.toast.erro('Não foi possível enviar sua candidatura.');
+        this.toast.erro('Não foi possível enviar sua candidatura. Código do erro: ' + erro.status + ' - ' + erro.error?.message);
       },
     });
   }

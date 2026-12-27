@@ -6,7 +6,7 @@ import { StringUtil } from '../../../core/services/string.util';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Auth } from '../../../core/auth/auth';
 
-type ColunaOrdenavel = 'nome' | 'email' | 'cpf' | 'telefone' | 'cidade' | 'areaDeInteresse' | 'ativo';
+type ColunaOrdenavel = 'nome' | 'email' | 'cpf' | 'telefone' | 'cidade' | 'areasDeInteresse' | 'ativo';
 type Direcao = 'asc' | 'desc';
 
 @Component({
@@ -26,6 +26,17 @@ export class GerenciaDeCandidatos implements OnInit {
 
   confirmandoId = signal<Candidato['usuarioId'] | null>(null);
 
+  // colunas da tabela: chave do model + rótulo do cabeçalho
+  readonly colunas: { chave: ColunaOrdenavel; rotulo: string }[] = [
+    { chave: 'nome', rotulo: 'Nome' },
+    { chave: 'email', rotulo: 'E-mail' },
+    { chave: 'cpf', rotulo: 'CPF' },
+    { chave: 'telefone', rotulo: 'Telefone' },
+    { chave: 'cidade', rotulo: 'Cidade' },
+    { chave: 'areasDeInteresse', rotulo: 'Áreas de interesse' },
+    { chave: 'ativo', rotulo: 'Conta' },
+  ];
+
   pedirConfirmacao(candidato: Candidato): void {
     this.confirmandoId.set(candidato.usuarioId);
   }
@@ -39,16 +50,6 @@ export class GerenciaDeCandidatos implements OnInit {
     this.alternarAtivacaoDaConta(candidato);
   }
 
-  // colunas da tabela: chave do model + rótulo do cabeçalho
-  readonly colunas: { chave: ColunaOrdenavel; rotulo: string }[] = [
-    { chave: 'nome', rotulo: 'Nome' },
-    { chave: 'email', rotulo: 'E-mail' },
-    { chave: 'cpf', rotulo: 'CPF' },
-    { chave: 'telefone', rotulo: 'Telefone' },
-    { chave: 'cidade', rotulo: 'Cidade' },
-    { chave: 'areaDeInteresse', rotulo: 'Área de interesse' },
-      { chave: 'ativo', rotulo: 'Conta' },
-  ];
 
   // estado da ordenação (null = ordem original da API)
   ordenarPor = signal<ColunaOrdenavel | null>(null);
@@ -142,5 +143,5 @@ function valorDeOrdenacao(c: Candidato, coluna: ColunaOrdenavel): string {
 }
 
 function textoBuscavel(a: Candidato): string {
-  return [a.nome, a.email, a.cpf, a.telefone, a.cidade, a.areaDeInteresse, statusDaConta(a)].join(' ');
+  return [a.nome, a.email, a.cpf, a.telefone, a.cidade, a.areasDeInteresse.join(', '), statusDaConta(a)].join(' ');
 }

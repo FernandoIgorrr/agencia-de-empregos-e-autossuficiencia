@@ -46,11 +46,11 @@
       type="button"
       role="tab"
       class="aba"
-      [class.aba--selecionada]="aba() === 'apagadas'"
-      [attr.aria-selected]="aba() === 'apagadas'"
-      (click)="aba.set('apagadas')"
+      [class.aba--selecionada]="aba() === 'encerradas'"
+      [attr.aria-selected]="aba() === 'encerradas'"
+      (click)="aba.set('encerradas')"
     >
-      Apagadas <span class="aba__contador">{{ vagasEncerradas().length }}</span>
+      Encerradas <span class="aba__contador">{{ vagasEncerradas().length }}</span>
     </button>
   </div>
 

@@ -1,0 +1,79 @@
+<main class="beneficios">
+
+  <!-- HERO -->
+  <section class="beneficios__hero">
+    <div class="beneficios__container">
+      <p class="beneficios__eyebrow">Benefícios</p>
+      <h1 class="beneficios__hero-titulo">Cuidamos de quem cuida do nosso trabalho</h1>
+      <p class="beneficios__hero-texto">
+        Um pacote pensado para a sua saúde, o seu futuro financeiro, a sua família e o seu crescimento.
+      </p>
+      <a routerLink="/vagas" class="beneficios__btn beneficios__btn--claro">Ver vagas abertas</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS (abas) -->
+  <!-- <section class="beneficios__secao">
+    <div class="beneficios__container">
+      <h2 class="beneficios__titulo">O que oferecemos</h2>
+
+      <div class="beneficios__abas" role="tablist" aria-label="Categorias de benefícios">
+        @for (cat of categorias; track cat.id) {
+          <button
+            type="button"
+            role="tab"
+            class="beneficios__aba"
+            [class.beneficios__aba--ativa]="categoriaAtivaId() === cat.id"
+            [attr.aria-selected]="categoriaAtivaId() === cat.id"
+            (click)="selecionar(cat.id)"
+          >
+            <i class="ti" [class]="cat.icone" aria-hidden="true"></i>
+            {{ cat.rotulo }}
+          </button>
+        }
+      </div>
+
+      <div class="beneficios__painel" role="tabpanel">
+        <p class="beneficios__intro">{{ categoriaAtiva().intro }}</p>
+
+        <div class="beneficios__grade">
+          @for (item of categoriaAtiva().beneficios; track item.titulo) {
+            <article class="beneficios__card">
+              <span class="beneficios__icone">
+                <i class="ti" [class]="item.icone" aria-hidden="true"></i>
+              </span>
+              <h3>{{ item.titulo }}</h3>
+              <p>{{ item.descricao }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="beneficios__secao beneficios__secao--suave">
+    <div class="beneficios__container beneficios__container--estreito">
+      <h2 class="beneficios__titulo">Perguntas frequentes</h2>
+
+      <div class="beneficios__faq">
+        @for (item of perguntas; track item.pergunta) {
+          <details class="beneficios__faq-item">
+            <summary>{{ item.pergunta }}</summary>
+            <p>{{ item.resposta }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="beneficios__cta">
+    <div class="beneficios__container">
+      <h2>Pronto para fazer parte?</h2>
+      <p>Veja as oportunidades abertas e candidate-se hoje mesmo.</p>
+      <a routerLink="/vagas" class="beneficios__btn beneficios__btn--claro">Ver vagas</a>
+    </div>
+  </section>
+
+</main>

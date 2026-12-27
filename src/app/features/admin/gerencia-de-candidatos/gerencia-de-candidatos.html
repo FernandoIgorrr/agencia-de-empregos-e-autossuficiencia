@@ -63,6 +63,15 @@
                     {{ candidato.ativo ? 'Ativa' : 'Desativada' }}
                   </span>
                 </td>
+              } @else if (coluna.chave === 'areasDeInteresse') {
+                <td class="tabela__col-areas">
+                  <ul class="tabela__areas">
+                    @for (area of candidato.areasDeInteresse; track area) {
+                      <li>{{ area }}</li>
+                    }
+                  </ul>
+                </td>
+
               } @else {
                 <td>{{ candidato[coluna.chave] }}</td>
               }

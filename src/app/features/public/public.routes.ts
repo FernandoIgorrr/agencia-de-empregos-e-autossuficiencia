@@ -6,6 +6,18 @@ export const PUBLIC_ROUTES: Routes = [
     loadComponent: () => import('./home/home').then((m) => m.Home),
   },
   {
+    path: 'nossa-cultura',
+    loadComponent: () => import('./nossa-cultura/nossa-cultura').then((m) => m.NossaCultura),
+  },
+  {
+    path: 'beneficios',
+    loadComponent: () => import('./beneficios/beneficios').then((m) => m.Beneficios),
+  },
+  {
+    path: 'cursos',
+    loadComponent: () => import('./cursos/cursos').then((m) => m.Cursos),
+  },
+  {
     path: 'vagas',
     loadComponent: () =>
       import('./anuncios-de-vagas/anuncios-de-vagas').then((m) => m.AnunciosDeVagas),

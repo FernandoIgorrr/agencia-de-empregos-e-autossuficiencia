@@ -1,0 +1,272 @@
+<section class="admin-cursos">
+
+  <header class="admin-cursos__cabecalho">
+    <div>
+      <h1 class="admin-cursos__titulo">Notícias de cursos</h1>
+      <p class="admin-cursos__subtitulo">
+        Cadastre, edite, publique e exclua as notícias exibidas na página pública de cursos.
+      </p>
+    </div>
+    @if (!formAberto()) {
+      <button type="button" class="admin-cursos__btn admin-cursos__btn--primario" (click)="abrirNovo()">
+        <i class="ti ti-plus" aria-hidden="true"></i>
+        Nova notícia
+      </button>
+    }
+  </header>
+
+  <!-- FORMULÁRIO (cadastro / edição) -->
+  @if (formAberto()) {
+    <form class="admin-cursos__form" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <h2 class="admin-cursos__form-titulo">
+        {{ editandoId() ? 'Editar notícia' : 'Nova notícia' }}
+      </h2>
+
+      <div class="admin-cursos__form-grade">
+
+        <div class="campo campo--cheio">
+          <label for="titulo">Título *</label>
+          <input id="titulo" type="text" formControlName="titulo" />
+          @if (mensagemDeErro('titulo'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo campo--cheio">
+          <label for="resumo">Resumo * <span class="campo__dica">(aparece no card)</span></label>
+          <textarea id="resumo" rows="2" formControlName="resumo"></textarea>
+          @if (mensagemDeErro('resumo'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo campo--cheio">
+          <label for="conteudo">Conteúdo completo *</label>
+          <textarea id="conteudo" rows="6" formControlName="conteudo"></textarea>
+          @if (mensagemDeErro('conteudo'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo">
+          <label for="instituicao">Instituição *</label>
+          <input id="instituicao" type="text" formControlName="instituicao" />
+          @if (mensagemDeErro('instituicao'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo">
+          <label for="area">Área *</label>
+          <input id="area" type="text" formControlName="area" placeholder="Ex.: Tecnologia" />
+          @if (mensagemDeErro('area'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" type="text" formControlName="cidade" />
+          @if (mensagemDeErro('cidade'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+        <div class="campo">
+          <label for="modalidade">Modalidade *</label>
+          <select id="modalidade" formControlName="modalidade">
+            @for (m of modalidades; track m.valor) {
+              <option [value]="m.valor">{{ m.rotulo }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo campo--cheio">
+          <label for="linkInscricao">Link de inscrição * <span class="campo__dica">(site da instituição)</span></label>
+          <input id="linkInscricao" type="url" formControlName="linkInscricao" placeholder="https://" />
+          @if (mensagemDeErro('linkInscricao'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div>
+
+    <!--     <div class="campo campo--cheio">
+          <label for="imagemUrl">Imagem <span class="campo__dica">(URL, opcional)</span></label>
+          <input id="imagemUrl" type="url" formControlName="imagemUrl" placeholder="https://" />
+          @if (mensagemDeErro('imagemUrl'); as msg) { <small class="campo__erro">{{ msg }}</small> }
+        </div> -->
+
+        <div class="campo">
+          <label for="dataLimite">Inscrições até</label>
+          <input id="dataLimite" type="date" formControlName="dataLimite" />
+        </div>
+
+        <div class="campo campo--check">
+          <label class="check">
+            <input type="checkbox" formControlName="publicada" />
+            Publicar agora (visível no site)
+          </label>
+        </div>
+      </div>
+
+      <div class="admin-cursos__form-acoes">
+        <button type="submit" class="admin-cursos__btn admin-cursos__btn--primario" [disabled]="salvando()">
+          {{ salvando() ? 'Salvando...' : editandoId() ? 'Salvar alterações' : 'Cadastrar notícia' }}
+        </button>
+        <button
+          type="button"
+          class="admin-cursos__btn admin-cursos__btn--neutro"
+          [disabled]="salvando()"
+          (click)="cancelarFormulario()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- BUSCA -->
+  <div class="admin-cursos__barra">
+    <input
+      type="search"
+      class="admin-cursos__busca"
+      placeholder="Buscar por título, instituição, área, cidade ou status"
+      aria-label="Buscar notícias"
+      [value]="filtro()"
+      (input)="filtro.set($any($event.target).value)"
+    />
+    <span class="admin-cursos__total">
+      {{ cursosFiltrados().length }} de {{ totalDeCursos() }}
+    </span>
+  </div>
+
+  <!-- TABELA -->
+  @if (carregando()) {
+    <p class="admin-cursos__aviso">Carregando notícias...</p>
+  } @else if (erro()) {
+    <div class="admin-cursos__aviso admin-cursos__aviso--erro">
+      <p>Não foi possível carregar as notícias.</p>
+      <button type="button" class="admin-cursos__btn admin-cursos__btn--primario" (click)="carregar()">
+        Tentar novamente
+      </button>
+    </div>
+  } @else {
+    <div class="tabela__wrapper">
+      <table class="tabela">
+        <thead>
+          <tr>
+            @for (coluna of colunas; track coluna.chave) {
+              <th scope="col" [attr.aria-sort]="ariaSort(coluna.chave)">
+                <button type="button" class="tabela__ordenar" (click)="alternarOrdenacao(coluna.chave)">
+                  {{ coluna.rotulo }}
+                  @if (ordenarPor() === coluna.chave) {
+                    <i
+                      class="ti"
+                      [class.ti-arrow-up]="direcao() === 'asc'"
+                      [class.ti-arrow-down]="direcao() === 'desc'"
+                      aria-hidden="true"
+                    ></i>
+                  }
+                </button>
+              </th>
+            }
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (curso of cursosFiltrados(); track curso.id) {
+            <tr [class.tabela__linha--rascunho]="!curso.publicada">
+              <td class="tabela__titulo">{{ curso.titulo }}</td>
+              <td>{{ curso.instituicao }}</td>
+              <td>{{ curso.area }}</td>
+              <td>{{ curso.cidade || '—' }}</td>
+              <td>{{ rotuloDaModalidade(curso.modalidade) }}</td>
+              <td>{{ curso.dataLimite ? (curso.dataLimite | date: 'dd/MM/yyyy') : '—' }}</td>
+              <td>
+                <span class="tabela__status" [class.tabela__status--publicada]="curso.publicada">
+                  {{ curso.publicada ? 'Publicada' : 'Rascunho' }}
+                </span>
+              </td>
+
+              <td class="tabela__col-acoes">
+                @if (confirmandoExclusaoId() === curso.id) {
+                  <div class="tabela__confirmacao">
+                    <span class="tabela__confirmacao-texto">Excluir esta notícia?</span>
+                    <button type="button" class="tabela__btn tabela__btn--perigo" (click)="confirmarExclusao(curso)">
+                      Sim, excluir
+                    </button>
+                    <button type="button" class="tabela__btn tabela__btn--neutro" (click)="cancelarConfirmacao()">
+                      Cancelar
+                    </button>
+                  </div>
+                } @else {
+                  <div class="tabela__acoes">
+                    <button
+                      type="button"
+                      class="tabela__btn tabela__btn--neutro"
+                      [attr.aria-expanded]="visualizandoId() === curso.id"
+                      (click)="alternarVisualizacao(curso.id)"
+                    >
+                      <i class="ti ti-eye" aria-hidden="true"></i>
+                      {{ visualizandoId() === curso.id ? 'Fechar' : 'Ver' }}
+                    </button>
+
+                    <button type="button" class="tabela__btn tabela__btn--neutro" (click)="abrirEdicao(curso)">
+                      <i class="ti ti-pencil" aria-hidden="true"></i>
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="tabela__btn"
+                      [class.tabela__btn--success]="!curso.publicada"
+                      [class.tabela__btn--neutro]="curso.publicada"
+                      [disabled]="alterandoId() === curso.id"
+                      (click)="alternarPublicacao(curso)"
+                    >
+                      <i
+                        class="ti"
+                        [class.ti-send]="!curso.publicada"
+                        [class.ti-eye-off]="curso.publicada"
+                        aria-hidden="true"
+                      ></i>
+                      {{ curso.publicada ? 'Despublicar' : 'Publicar' }}
+                    </button>
+
+                    <button type="button" class="tabela__btn tabela__btn--perigo" (click)="pedirConfirmacao(curso)">
+                      <i class="ti ti-trash" aria-hidden="true"></i>
+                      Excluir
+                    </button>
+                  </div>
+                }
+              </td>
+            </tr>
+
+            @if (visualizandoId() === curso.id) {
+              <tr class="tabela__detalhe">
+                <td [attr.colspan]="colunas.length + 1">
+                  <div class="detalhe">
+                    @if (curso.imagemUrl) {
+                      <img class="detalhe__imagem" [src]="curso.imagemUrl" [alt]="curso.titulo" loading="lazy" />
+                    }
+                    <div>
+                      <p class="detalhe__rotulo">Resumo</p>
+                      <p>{{ curso.resumo }}</p>
+
+                      <p class="detalhe__rotulo">Conteúdo</p>
+                      <p class="detalhe__conteudo">{{ curso.conteudo }}</p>
+
+                      <p class="detalhe__rotulo">Link de inscrição</p>
+                      <p>
+                        <a [href]="curso.linkInscricao" target="_blank" rel="noopener noreferrer">
+                          {{ curso.linkInscricao }}
+                        </a>
+                      </p>
+
+                      @if (curso.publicadaEm) {
+                        <p class="detalhe__rotulo">Publicada em</p>
+                        <p>{{ curso.publicadaEm | date: 'dd/MM/yyyy HH:mm' }}</p>
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td class="tabela__vazio" [attr.colspan]="colunas.length + 1">
+                Nenhuma notícia encontrada.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

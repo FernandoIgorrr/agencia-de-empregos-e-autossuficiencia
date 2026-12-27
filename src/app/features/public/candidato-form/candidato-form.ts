@@ -4,6 +4,8 @@ import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validatio
 import { DadosService } from '../../../core/services/dados.service';
 import { CandidatoCadastroDTO } from '../../../core/dto/candidato-cadastro-dto';
 
+const MAX_AREAS = 10;
+
 @Component({
   selector: 'app-candidato-form',
   standalone: true,
@@ -30,6 +32,9 @@ export class CandidatoForm implements OnChanges {
 
   mostrarSenha = signal(false);
 
+  readonly maxAreas = MAX_AREAS;
+
+
   // Definição do Formulário Reativo
   candidatoForm: FormGroup = this.fb.group(
     {
@@ -40,7 +45,8 @@ export class CandidatoForm implements OnChanges {
       confirmarSenha: ['', [Validators.required]],
       telefone: ['', [Validators.required, telefoneValido]],
       cidade: [null, [Validators.required]],
-      areaDeInteresse: [null, [Validators.required]],
+      // lista de ids: required rejeita array vazio, maxLength limita a quantidade
+      areasDeInteresse: [[] as number[], [Validators.required, Validators.maxLength(MAX_AREAS)]],
     },
     { validators: [senhasConferem] }
   );
@@ -48,6 +54,32 @@ export class CandidatoForm implements OnChanges {
   // atalho para o template: f['cpf'].invalid, f['cpf'].touched...
   get f() {
     return this.candidatoForm.controls;
+  }
+
+    get areasSelecionadas(): number[] {
+    return this.f['areasDeInteresse'].value ?? [];
+  }
+
+  get limiteDeAreasAtingido(): boolean {
+    return this.areasSelecionadas.length >= MAX_AREAS;
+  }
+
+  areaSelecionada(id: number): boolean {
+    return this.areasSelecionadas.includes(id);
+  }
+
+  alternarArea(id: number): void {
+    const controle = this.f['areasDeInteresse'];
+    const atuais = this.areasSelecionadas;
+
+    if (atuais.includes(id)) {
+      controle.setValue(atuais.filter((a) => a !== id));
+    } else if (atuais.length < MAX_AREAS) {
+      controle.setValue([...atuais, id]);
+    }
+
+    controle.markAsTouched();
+    controle.markAsDirty();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -92,7 +124,7 @@ export class CandidatoForm implements OnChanges {
       senha: valores.senha,
       telefone: somenteDigitos(valores.telefone), // só números
       cidadeId: Number(valores.cidade),
-      areaDeInteresseId: Number(valores.areaDeInteresse),
+      areasDeInteresseIds: (valores.areasDeInteresse as number[]).map(Number),
     };
 
     // quem fecha o modal é o pai, quando a API responder com sucesso

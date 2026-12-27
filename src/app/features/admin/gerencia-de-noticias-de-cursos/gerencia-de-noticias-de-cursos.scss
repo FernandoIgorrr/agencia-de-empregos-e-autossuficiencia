@@ -1,0 +1,360 @@
+// Troque as cores aqui pelas do projeto (ou reaproveite as classes da tabela de candidatos).
+.admin-cursos {
+  --cor-primaria: #1f4e79;
+  --cor-sucesso: #1e7a46;
+  --cor-perigo: #b3261e;
+  --cor-texto: #2b2b2b;
+  --cor-texto-suave: #5f6b76;
+  --cor-borda: #d5dce4;
+  --cor-fundo-suave: #f4f6f9;
+  --raio: 10px;
+
+  color: var(--cor-texto);
+  padding: 1.5rem 1.25rem 3rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+// CABEÇALHO
+.admin-cursos__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-cursos__titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  color: var(--cor-primaria);
+}
+
+.admin-cursos__subtitulo {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+// BOTÕES
+.admin-cursos__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primario {
+    background: var(--cor-primaria);
+    color: #fff;
+  }
+
+  &--neutro {
+    background: #fff;
+    color: var(--cor-primaria);
+    border-color: var(--cor-borda);
+  }
+}
+
+// FORMULÁRIO
+.admin-cursos__form {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.admin-cursos__form-titulo {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+}
+
+.admin-cursos__form-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.admin-cursos__form-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  input[type='text'],
+  input[type='url'],
+  input[type='date'],
+  select,
+  textarea {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+
+    &:focus {
+      outline: 2px solid var(--cor-primaria);
+      outline-offset: 1px;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  &--check {
+    justify-content: flex-end;
+  }
+}
+
+.campo__dica {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.campo__erro {
+  color: var(--cor-perigo);
+  font-size: 0.8rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+// BUSCA
+.admin-cursos__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-cursos__busca {
+  flex: 1 1 260px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-cursos__total {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.admin-cursos__aviso {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--cor-texto-suave);
+
+  &--erro {
+    color: var(--cor-perigo);
+  }
+}
+
+// TABELA
+.tabela__wrapper {
+  overflow-x: auto; // no celular a tabela rola na horizontal sem quebrar a página
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+
+  th,
+  td {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #e9edf2;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--cor-fundo-suave);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.tabela__ordenar {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.tabela__titulo {
+  font-weight: 600;
+  min-width: 200px;
+}
+
+.tabela__linha--rascunho {
+  background: #fcfcfd;
+  color: var(--cor-texto-suave);
+}
+
+.tabela__status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #eceff3;
+  color: var(--cor-texto-suave);
+
+  &--publicada {
+    background: rgba(30, 122, 70, 0.12);
+    color: var(--cor-sucesso);
+  }
+}
+
+.tabela__col-acoes {
+  min-width: 260px;
+}
+
+.tabela__acoes,
+.tabela__confirmacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tabela__confirmacao-texto {
+  font-weight: 600;
+  color: var(--cor-perigo);
+}
+
+.tabela__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--neutro {
+    background: #fff;
+    color: var(--cor-primaria);
+    border-color: var(--cor-borda);
+  }
+
+  &--success {
+    background: var(--cor-sucesso);
+    color: #fff;
+  }
+
+  &--perigo {
+    background: var(--cor-perigo);
+    color: #fff;
+  }
+}
+
+.tabela__vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding: 2rem 0 !important;
+}
+
+// DETALHE (botão "Ver")
+.tabela__detalhe td {
+  background: var(--cor-fundo-suave);
+}
+
+.detalhe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+
+  a {
+    color: var(--cor-primaria);
+    word-break: break-all;
+  }
+}
+
+.detalhe__imagem {
+  width: 220px;
+  max-width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.detalhe__rotulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+  margin-top: 0.5rem !important;
+}
+
+.detalhe__conteudo {
+  white-space: pre-line; // respeita as quebras de linha digitadas
+}
+
+// DESKTOP
+@media (min-width: 768px) {
+  .admin-cursos__form-grade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .campo {
+    grid-column: span 2;
+
+    &--cheio {
+      grid-column: 1 / -1;
+    }
+  }
+}

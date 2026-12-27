@@ -35,9 +35,10 @@ export class App implements OnInit {
   protected readonly title = signal('agencia-de-empregos-e-autossuficiencia');
 
   readonly items: navBarItem[] = [
-    { label: 'Cultura', route: '/cultura' },
-    { label: 'Benefícios', route: '/culbeneficiostura' },
+    { label: 'Nossa Cultura', route: '/nossa-cultura' },
+    { label: 'Benefícios', route: '/beneficios' },
     { label: 'Vagas', route: '/vagas' },
+    { label: 'Cursos', route: '/cursos' },
   ];
 
 

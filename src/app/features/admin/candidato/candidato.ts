@@ -21,6 +21,8 @@ interface Opcao {
   id: number;
   nome: string;
 }
+const MAX_AREAS = 10;
+
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -29,12 +31,14 @@ interface Opcao {
   templateUrl: './candidato.html',
 })
 export class Candidato implements OnInit {
-   private readonly fb = inject(FormBuilder);
+  private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
   private readonly candidatoService = inject(CandidatoService);
   private readonly dadosService = inject(DadosService);
   private readonly toast = inject(ToastService);
+  readonly maxAreas = MAX_AREAS;
+
 
 private readonly usuarioId = this.route.snapshot.paramMap.get('id')! as UUID;
 
@@ -51,11 +55,38 @@ private readonly usuarioId = this.route.snapshot.paramMap.get('id')! as UUID;
     email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
     telefone: ['', [Validators.required, telefoneValido]],
     cidade: [null, [Validators.required]],
-    areaDeInteresse: [null, [Validators.required]],
+    areasDeInteresse: [[] as number[], [Validators.required, Validators.maxLength(this.maxAreas)]],
   });
 
   get d() {
     return this.dadosForm.controls;
+  }
+
+   get areasSelecionadas(): number[] {
+    return this.d['areasDeInteresse'].value ?? [];
+  }
+
+  get limiteDeAreasAtingido(): boolean {
+    return this.areasSelecionadas.length >= MAX_AREAS;
+  }
+
+  areaSelecionada(id: number): boolean {
+    return this.areasSelecionadas.includes(id);
+  }
+
+  alternarArea(id: number): void {
+    const controle = this.d['areasDeInteresse'];
+    const atuais = this.areasSelecionadas;
+
+    if (atuais.includes(id)) {
+      controle.setValue(atuais.filter((a) => a !== id));
+    } else if (atuais.length < MAX_AREAS) {
+      controle.setValue([...atuais, id]);
+    }
+
+    // marca como alterado para o botão "Salvar alterações" habilitar
+    controle.markAsTouched();
+    controle.markAsDirty();
   }
 
   ngOnInit(): void {
@@ -85,7 +116,7 @@ private readonly usuarioId = this.route.snapshot.paramMap.get('id')! as UUID;
           email: candidato.email,
           telefone: formatarTelefone(candidato.telefone ?? ''),
           cidade: this.idPorNome(cidades, candidato.cidade),
-          areaDeInteresse: this.idPorNome(areas, candidato.areaDeInteresse),
+          areasDeInteresse: this.idsPorNomes(areas, candidato.areasDeInteresse ?? []),
         });
 
         this.carregando.set(false);
@@ -99,6 +130,10 @@ private readonly usuarioId = this.route.snapshot.paramMap.get('id')! as UUID;
 
   private idPorNome<T extends { id: unknown; nome: string }>(lista: T[], nome: string): T['id'] | null {
     return lista.find((item) => item.nome === nome)?.id ?? null;
+  }
+
+   private idsPorNomes(lista: Opcao[], nomes: string[]): number[] {
+    return lista.filter((item) => nomes.includes(item.nome)).map((item) => item.id);
   }
 
   aoDigitarCpf(event: Event): void {
@@ -130,7 +165,7 @@ private readonly usuarioId = this.route.snapshot.paramMap.get('id')! as UUID;
       email: valores.email.trim(),
       telefone: somenteDigitos(valores.telefone),
       cidadeId: Number(valores.cidade),
-      areaDeInteresseId: Number(valores.areaDeInteresse),
+      areasDeInteresseIds: (valores.areasDeInteresse as number[]).map(Number),
     };
 
     this.salvando.set(true);

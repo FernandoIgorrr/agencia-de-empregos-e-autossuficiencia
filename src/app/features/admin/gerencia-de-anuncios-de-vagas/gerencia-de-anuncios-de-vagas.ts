@@ -9,7 +9,7 @@ import { AnuncioDeVagas } from '../../../core/models/anuncio-de-vagas.model';
 import { ToastService } from '../../../core/services/toast.service';
 import { Auth } from '../../../core/auth/auth';
 
-type Aba = 'ativas' | 'inativas' | 'apagadas';
+type Aba = 'ativas' | 'inativas' | 'encerradas';
 
 @Component({
   imports: [AnuncioDeVagasForm, AnuncioDeVagasCard],
@@ -44,7 +44,7 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
     const vagasPorAba: Record<Aba, AnuncioDeVagas[]> = {
       ativas: this.vagasAtivas(),
       inativas: this.vagasInativas(),
-      apagadas: this.vagasEncerradas(),
+      encerradas: this.vagasEncerradas(),
     };
     return vagasPorAba[this.aba()];
   });
@@ -54,7 +54,7 @@ export class GerenciaDeAnunciosDeVagas implements OnInit {
     const totais: Record<Aba, number> = {
       ativas: this.ativasCarregadas().length,
       inativas: this.inativasCarregadas().length,
-      apagadas: this.encerradasCarregadas().length,
+      encerradas: this.encerradasCarregadas().length,
     };
     return totais[this.aba()];
   });

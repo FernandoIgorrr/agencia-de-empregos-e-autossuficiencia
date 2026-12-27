@@ -21,7 +21,7 @@ const DIAS_PARA_SER_NOVA = 7;
 interface Perfil {
   nome: string;
   cidade: string;
-  areaDeInteresse: string;
+  areasDeInteresse: string[];
 }
 
 @Component({
@@ -58,9 +58,9 @@ export class Dashboard implements OnInit {
 
   // vagas abertas na área de interesse do candidato (as que ele ainda não pediu aparecem primeiro)
   vagasDaArea = computed(() => {
-    const area = this.candidato()?.areaDeInteresse;
-    if (!area) return [];
-    return this.ordenar(this.ativas().filter((vaga) => this.mesmoTexto(vaga.area, area)));
+    const areas = this.candidato()?.areasDeInteresse;
+    if (!areas || areas.length === 0) return [];
+    return this.ordenar(this.ativas().filter((vaga) => areas.some((area) => this.mesmoTexto(vaga.area, area))));
   });
 
   vagasDaAreaExibidas = computed(() => this.vagasDaArea().slice(0, LIMITE_DE_VAGAS));
@@ -115,13 +115,13 @@ export class Dashboard implements OnInit {
 
     const ordenadas = [...contagem.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
     const maior = ordenadas[0]?.[1] ?? 1;
-    const minhaArea = this.candidato()?.areaDeInteresse ?? '';
+    const minhasAreas = this.candidato()?.areasDeInteresse ?? [];
 
     return ordenadas.map(([nome, total]) => ({
       nome,
       total,
       percentual: Math.round((total / maior) * 100),
-      minha: this.mesmoTexto(nome, minhaArea),
+      minha: this.mesmoTexto(nome, minhasAreas.find((area) => this.mesmoTexto(area, nome)) ?? ''),
     }));
   });
 
@@ -184,7 +184,8 @@ export class Dashboard implements OnInit {
           return;
         }
 
-        this.toast.erro('Não foi possível enviar sua candidatura.');
+        this.toast.erro('Não foi possível enviar sua candidatura. Código do erro: ' + erro.status + ' - ' + erro.error?.message);
+
       },
     });
   }
